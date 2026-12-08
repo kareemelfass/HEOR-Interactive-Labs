@@ -4,6 +4,14 @@ A growing collection of interactive, browser-based learning tools for **health e
 
 The focus is **learning by seeing and doing**: change model assumptions, follow calculations, inspect fitted and extrapolated curves, and see how methodological choices affect health economic models.
 
+## Featured: When Markov Models Need Memory
+
+**[Open the interactive Markov memory tutorial](https://kareemelfass.github.io/HEOR-Interactive-Labs/markov-memory-lab/)**
+
+Compare a memoryless Markov model and a tunnel-state model in a synthetic first-recurrence example. Change inputs, inspect the recurrence curves and worked table, and see how the timing of recurrence affects incremental net monetary benefit.
+
+---
+
 ## Featured: Understanding QALYs
 
 **[Open the interactive QALY tutorial](https://kareemelfass.github.io/HEOR-Interactive-Labs/qaly-lab/)**
