@@ -4,6 +4,14 @@ A growing collection of interactive, browser-based learning tools for **health e
 
 The focus is **learning by seeing and doing**: change model assumptions, follow calculations, inspect fitted and extrapolated curves, and see how methodological choices affect health economic models.
 
+## Featured: Cost-effective in only 30% of runs?
+
+**[Open the interactive PSA tutorial](https://kareemelfass.github.io/HEOR-Interactive-Labs/psa-net-benefit-lab/)**
+
+Compare average net benefit and the share of runs favouring a new treatment. Change the value per QALY, extra costs, and the mix of ten illustrative runs.
+
+---
+
 ## Featured: When Markov Models Need Memory
 
 **[Open the interactive Markov memory tutorial](https://kareemelfass.github.io/HEOR-Interactive-Labs/markov-memory-lab/)**
