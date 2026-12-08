@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost-effective in only 30% of runs? | HEOR Interactive Labs</title>
+<meta name="description" content="An interactive example of why average net benefit and the probability of being cost-effective can disagree.">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--navy:#142d43;--teal:#006b67;--brown:#884c23;--muted:#445a6b;--line:#d9e5eb}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:var(--navy);font:16px/1.62 system-ui,sans-serif}
+header{background:linear-gradient(120deg,#142d43,#145363);color:white;padding:35px 18px 45px}header>div,main,footer{max-width:960px;margin:auto}
+header a{color:#d3f8ef}h1{font-size:clamp(2rem,6vw,3.65rem);line-height:1.08;margin:.2em 0}.eyebrow{color:#f7cc82;font-weight:700;letter-spacing:.08em;font-size:.82rem}
+header p{max-width:65ch}main,footer{width:calc(100% - 28px)}main{margin-top:20px}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,32px);margin-bottom:16px}
+h2,h3{line-height:1.2;margin-top:0}h2{font-size:clamp(1.45rem,4vw,2rem)}p{max-width:76ch}
+a{color:#145c75}input[type=range]{width:100%;accent-color:var(--teal)}button,input,a,summary{outline-offset:4px}button,summary{cursor:pointer}
+button{font:inherit;font-weight:650;padding:7px 14px;background:#e7f4f1;color:#075953;border:1px solid #a3cac0;border-radius:9px;margin:4px 6px 4px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.box{background:#f1f7fa;border-radius:12px;padding:14px 16px}.box p{margin:4px 0}
+.metrics strong{display:block;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.2}
+#tiles{margin:15px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px}
+#tiles li{text-align:center;border-radius:8px;padding:8px 4px;font-weight:700}#tiles small{display:block;font-weight:500}
+.win{background:#dff3ed;color:#005c57}.lose{background:#f6e8db;color:#7e431d}.tie{background:#e8edf5;color:#2c5070}
+.note{border-left:4px solid var(--teal);padding:10px 13px;background:#eef8f6}
+label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--muted)}details{margin:14px 0}summary{font-weight:700}footer{padding:8px 0 24px}
+</style>
+</head>
+<body>
+<header><div>
+<a href="../">← HEOR Interactive Labs</a>
+<p class="eyebrow">INTERACTIVE TUTORIAL · PROBABILISTIC SENSITIVITY ANALYSIS</p>
+<h1>Cost-effective in only 30% of runs?</h1>
+<p>A treatment can come out ahead in just 3 out of 10 model runs and still offer more value on average. Use a simple example to see how.</p>
+</div></header>
+<main>
+<section>
+<h2>1. Start with ten model runs</h2>
+<p>Imagine you are comparing a new treatment with standard care. We rerun the same model ten times with different plausible inputs. This is a small teaching example of <strong>probabilistic sensitivity analysis (PSA)</strong>: it shows how uncertainty in the inputs affects the result.</p>
+<p>We value one additional quality-adjusted life year (QALY) at £20,000 for this example. In seven runs, the new treatment gives <strong>£100 less net benefit</strong> per patient. In three runs, it gives <strong>£400 more</strong>. A run is one set of model inputs, not one patient.</p>
+<p class="note"><strong>Count the wins:</strong> 3 out of 10, or 30%. <strong>Average the values:</strong> (7 × −£100 + 3 × £400) ÷ 10 = +£50 per patient. The wins are less frequent but big enough to outweigh the losses.</p>
+</section>
+<section>
+<h2>2. Change the numbers</h2>
+<p>Try raising the cost of the new treatment in group B. At <strong>£800</strong>, it still wins in 3 out of 10 runs, but the average turns negative. Then change how much one QALY is worth. Watch both results, not just one.</p>
+<div id="presets" aria-label="Example presets">
+<button type="button" data-preset="base">Original example</button>
+<button type="button" data-preset="same">Same 30%, lower gains</button>
+<button type="button" data-preset="tie">Seven ties</button>
+</div>
+<div class="grid" id="controls"></div>
+<noscript>Enable JavaScript to try the interactive example. The original calculation is shown above.</noscript>
+<ul id="tiles" aria-label="Net benefit of the new treatment in each model run"></ul>
+<div class="grid metrics" id="metrics" aria-live="polite">
+<div class="box"><strong id="avg">+£50</strong><p>Average extra net benefit per patient</p></div>
+<div class="box"><strong id="share">30%</strong><p>Runs favouring the new treatment</p></div>
+</div>
+<p class="note" id="readout"></p>
+<details><summary>See where the money values come from</summary>
+<p>In this illustration the new treatment adds <strong>0.05 QALYs per patient</strong> in every run. At £20,000 per QALY, that gain is worth £1,000. The net benefit compared with standard care is the value of that health gain minus the extra cost. The real model would typically allow costs and QALYs to vary together when supported by the evidence.</p>
+<div>\[\Delta\mathrm{NMB}_i=\lambda\,\Delta\mathrm{QALY}_i-\Delta\mathrm{Cost}_i.\]</div>
+<p>Here \(\lambda\) is the value placed on one extra QALY. Positive values favour the new treatment in that run; negative values favour standard care. Exact ties count as neither winning. The mean uses all ten draws, including ties.</p>
+<p id="arithmetic"></p>
+</details>
+</section>
+<section>
+<h2>3. What to report in your own PSA</h2>
+<ul>
+<li><strong>Average incremental net benefit</strong> asks which option gives higher value on average at that threshold. In this two-option example, a positive mean favours the new treatment on expected net benefit alone.</li>
+<li><strong>Probability of being cost-effective</strong> asks how often an option has higher net benefit under the model’s assumptions. Here it is the fraction of runs with a strictly positive difference. At different thresholds, this produces a cost-effectiveness acceptability curve.</li>
+<li><strong>Use both.</strong> A 50% probability rule can select a different option from the one with the highest expected net benefit. The model does not decide reimbursement on its own.</li>
+</ul>
+<p>Ten runs are enough to teach the idea, not enough for a real PSA. Use enough draws to check simulation stability and use distributions that reflect uncertainty in the evidence.</p>
+<details><summary>Quick check: Is 30% the chance that a patient benefits?</summary><p>No. It is the share of model runs in which the new treatment has higher net benefit than standard care at the chosen value per QALY. It is not a patient response rate.</p></details>
+<p><a href="https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2">Source: NICE economic evaluation manual</a>, on expected net benefit, probabilistic analysis and acceptability curves.</p>
+</section>
+</main>
+<footer>HEOR Interactive Labs · Kareem El-Fass · Illustrative values, not clinical evidence</footer>
+<script>
+'use strict';
+const config=[
+ ['threshold','Value per extra QALY (£)',0,40000,500],
+ ['nB','Runs with group B costs',0,10,1],
+ ['costA','Extra cost in group A (£)',0,2500,50],
+ ['costB','Extra cost in group B (£)',0,2500,50]
+];
+const presets={
+ base:{threshold:20000,nB:3,costA:1100,costB:600},
+ same:{threshold:20000,nB:3,costA:1100,costB:800},
+ tie:{threshold:20000,nB:3,costA:1000,costB:600}
+};
+function calculate(x){
+ const value=x.threshold/20;
+ const runs=Array.from({length:10},(_,i)=>{
+ const b=i>=10-x.nB;
+ return {group:b?'B':'A', nmb:value-(b?x.costB:x.costA)};
+ });
+ return {value,runs,avg:runs.reduce((s,r)=>s+r.nmb,0)/10,
+ wins:runs.filter(r=>r.nmb>0).length, ties:runs.filter(r=>r.nmb===0).length};
+}
+const byId=k=>document.getElementById(k);
+const number=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});
+const signed=x=>(x<0?'−':x>0?'+':'')+'£'+number.format(Math.abs(x));
+const form={};
+for(const [key,label,min,max,step] of config){
+ const node=document.createElement('div');node.className='box';
+ node.innerHTML='<label for="'+key+'">'+label+'</label><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+presets.base[key]+'"><output id="'+key+'-out" for="'+key+'"></output>';
+ byId('controls').append(node);form[key]=byId(key);form[key].addEventListener('input',render);
+}
+for(const b of document.querySelectorAll('[data-preset]')){
+ b.addEventListener('click',()=>{for(const [k] of config)form[k].value=presets[b.dataset.preset][k];render();});
+}
+function render(){
+ const x={};for(const [k] of config){x[k]=Number(form[k].value);byId(k+'-out').textContent=number.format(x[k]);}
+ const m=calculate(x);
+ byId('tiles').innerHTML=m.runs.map((r,i)=>'<li class="'+(r.nmb>0?'win':r.nmb<0?'lose':'tie')+'"><small>Run '+(i+1)+' · '+r.group+'</small>'+signed(r.nmb)+'</li>').join('');
+ byId('avg').textContent=signed(m.avg);
+ byId('share').textContent=(m.wins*10)+'%';
+ byId('readout').textContent=m.wins+' of 10 runs favour the new treatment; '+m.ties+' tie. On average, '+(m.avg>0?'the new treatment has higher net benefit.':m.avg<0?'standard care has higher net benefit.':'both options have the same net benefit.');
+ byId('arithmetic').textContent='The health gain is worth £'+number.format(m.value)+' per patient. Group A: '+signed(m.value-x.costA)+' in '+(10-x.nB)+' runs. Group B: '+signed(m.value-x.costB)+' in '+x.nB+' runs.';
+}
+render();
+</script></body></html>
