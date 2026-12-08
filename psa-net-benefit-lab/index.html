@@ -25,6 +25,14 @@ button{font:inherit;font-weight:650;padding:7px 14px;background:#e7f4f1;color:#0
 .win{background:#dff3ed;color:#005c57}.lose{background:#f6e8db;color:#7e431d}.tie{background:#e8edf5;color:#2c5070}
 .note{border-left:4px solid var(--teal);padding:10px 13px;background:#eef8f6}
 label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--muted)}details{margin:14px 0}summary{font-weight:700}footer{padding:8px 0 24px}
+
+.plots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+figure{margin:0}.plot{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+figcaption{font-size:.91rem;margin-top:6px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:.7rem 0}.legend span::before{content:"● ";color:var(--c)}
+select{font:inherit;border:1px solid #9db4c3;border-radius:6px;padding:5px 8px;background:white;color:var(--navy)}
+.plot text{font-family:system-ui,sans-serif}.plot .guide{stroke:#dce7ec;stroke-width:1}.plot .zero{stroke:#70879a;stroke-width:1.2}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -32,7 +40,7 @@ label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--mu
 <a href="../">← HEOR Interactive Labs</a>
 <p class="eyebrow">INTERACTIVE TUTORIAL · PROBABILISTIC SENSITIVITY ANALYSIS</p>
 <h1>Cost-effective in only 30% of runs?</h1>
-<p>A treatment can come out ahead in just 3 out of 10 model runs and still offer more value on average. Use a simple example to see how.</p>
+<p>A treatment can win in just 30% of model runs and still offer more value on average. See the same runs as dots on the cost-effectiveness plane and as probabilities on the acceptability curve.</p>
 </div></header>
 <main>
 <section>
@@ -42,8 +50,10 @@ label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--mu
 <p class="note"><strong>Count the wins:</strong> 3 out of 10, or 30%. <strong>Average the values:</strong> (7 × −£100 + 3 × £400) ÷ 10 = +£50 per patient. The wins are less frequent but big enough to outweigh the losses.</p>
 </section>
 <section>
-<h2>2. Change the numbers</h2>
-<p>Try raising the cost of the new treatment in group B. At <strong>£800</strong>, it still wins in 3 out of 10 runs, but the average turns negative. Then change how much one QALY is worth. Watch both results, not just one.</p>
+<h2>2. Explore the PSA results</h2>
+<p>Move the <strong>value per extra QALY</strong> slider. On the plane, the decision line tilts and the same draws can change colour. On the acceptability curve, the vertical marker moves to the same value.</p>
+<p><label for="mode">Choose an example</label><select id="mode"><option value="toy">10 runs: follow the arithmetic</option><option value="joint">1,000 draws: uncertain costs and QALYs</option></select></p>
+<p id="mode-note" class="muted">In the ten-run example, try “Same 30%, lower gains”. The chance of winning stays at 30%, but the mean drops from +£50 to −£10 at £20,000 per QALY.</p>
 <div id="presets" aria-label="Example presets">
 <button type="button" data-preset="base">Original example</button>
 <button type="button" data-preset="same">Same 30%, lower gains</button>
@@ -51,13 +61,19 @@ label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--mu
 </div>
 <div class="grid" id="controls"></div>
 <noscript>Enable JavaScript to try the interactive example. The original calculation is shown above.</noscript>
-<ul id="tiles" aria-label="Net benefit of the new treatment in each model run"></ul>
+
 <div class="grid metrics" id="metrics" aria-live="polite">
 <div class="box"><strong id="avg">+£50</strong><p>Average extra net benefit per patient</p></div>
 <div class="box"><strong id="share">30%</strong><p>Runs favouring the new treatment</p></div>
 </div>
 <p class="note" id="readout"></p>
-<details><summary>See where the money values come from</summary>
+<div class="legend" aria-label="Chart colours"><span style="--c:#006b67">New treatment favoured</span><span style="--c:#99501e">Standard care favoured</span><span style="--c:#526580">Exact tie</span></div>
+<div class="plots">
+<figure><h3>Cost-effectiveness plane</h3><svg id="plane" viewBox="0 0 540 355" class="plot" role="img" aria-label="Incremental QALYs against incremental costs"></svg><figcaption id="plane-caption">The horizontal axis is extra QALYs; the vertical axis is extra cost. Below the line, the health gain is worth more than the added cost at the selected value per QALY. In the ten-run example, the number on each bubble shows how many identical draws overlap.</figcaption></figure>
+<figure><h3>Cost-effectiveness acceptability curve (CEAC)</h3><svg id="ceac" viewBox="0 0 540 355" class="plot" role="img" aria-label="Share of draws favouring each option across values per QALY"></svg><figcaption>The curve counts which option wins at each value per QALY. Dots show the exact shares at the slider value. Exact ties are shown separately and count for neither option.</figcaption></figure>
+</div>
+<ul id="tiles" aria-label="Net benefit of the new treatment in each model run"></ul>
+<details id="toy-math"><summary>See where the ten-run money values come from</summary>
 <p>In this illustration the new treatment adds <strong>0.05 QALYs per patient</strong> in every run. At £20,000 per QALY, that gain is worth £1,000. The net benefit compared with standard care is the value of that health gain minus the extra cost. The real model would typically allow costs and QALYs to vary together when supported by the evidence.</p>
 <div>\[\Delta\mathrm{NMB}_i=\lambda\,\Delta\mathrm{QALY}_i-\Delta\mathrm{Cost}_i.\]</div>
 <p>Here \(\lambda\) is the value placed on one extra QALY. Positive values favour the new treatment in that run; negative values favour standard care. Exact ties count as neither winning. The mean uses all ten draws, including ties.</p>
@@ -65,7 +81,11 @@ label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--mu
 </details>
 </section>
 <section>
-<h2>3. What to report in your own PSA</h2>
+<h2>3. Read the plane and curve together</h2>
+<p><strong>Start with the plane.</strong> Points to the right mean more health; points above zero mean higher costs. The bottom-right quadrant is more health and lower cost, so it favours the new treatment at any non-negative value per QALY. The top-left is less health and higher cost, so it favours standard care. In the other two quadrants the threshold matters.</p>
+<p><strong>Then read the curve.</strong> At each value per QALY, count the draws where each option offers higher net benefit. In the 1,000-draw example try moving the slider from £0 to £40,000: some draws with a health gain become worthwhile, while some cost-saving draws with a health loss stop being worthwhile. That is why a CEAC does not have to rise smoothly or reach 100%.</p>
+<p><strong>Find the preferred option separately.</strong> The CEAC counts wins; it does not measure how big they are. The option that maximises expected net benefit need not have the highest probability of being cost-effective. A <em>cost-effectiveness acceptability frontier</em> (CEAF) reports the probability for whichever option has the highest expected net benefit at each threshold. This lab highlights the expected-best option at the selected threshold in the summary rather than adding a third curve.</p>
+<h2>4. What to report in your own PSA</h2>
 <ul>
 <li><strong>Average incremental net benefit</strong> asks which option gives higher value on average at that threshold. In this two-option example, a positive mean favours the new treatment on expected net benefit alone.</li>
 <li><strong>Probability of being cost-effective</strong> asks how often an option has higher net benefit under the model’s assumptions. Here it is the fraction of runs with a strictly positive difference. At different thresholds, this produces a cost-effectiveness acceptability curve.</li>
@@ -73,14 +93,15 @@ label{font-weight:650;display:block}output{font-weight:700}.muted{color:var(--mu
 </ul>
 <p>Ten runs are enough to teach the idea, not enough for a real PSA. Use enough draws to check simulation stability and use distributions that reflect uncertainty in the evidence.</p>
 <details><summary>Quick check: Is 30% the chance that a patient benefits?</summary><p>No. It is the share of model runs in which the new treatment has higher net benefit than standard care at the chosen value per QALY. It is not a patient response rate.</p></details>
-<p><a href="https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2">Source: NICE economic evaluation manual</a>, on expected net benefit, probabilistic analysis and acceptability curves.</p>
+<p><a href="https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2">Source: NICE economic evaluation manual</a>, on expected net benefit, probabilistic analysis and acceptability curves. See also <a href="https://pubmed.ncbi.nlm.nih.gov/15127421/">Fenwick, O’Brien and Briggs on CEAC interpretation</a>.</p>
 </section>
 </main>
 <footer>HEOR Interactive Labs · Kareem El-Fass · Illustrative values, not clinical evidence</footer>
 <script>
 'use strict';
+const MAX=40000, EPS=1e-8;
 const config=[
- ['threshold','Value per extra QALY (£)',0,40000,500],
+ ['threshold','Value per extra QALY (£)',0,MAX,500],
  ['nB','Runs with group B costs',0,10,1],
  ['costA','Extra cost in group A (£)',0,2500,50],
  ['costB','Extra cost in group B (£)',0,2500,50]
@@ -90,35 +111,109 @@ const presets={
  same:{threshold:20000,nB:3,costA:1100,costB:800},
  tie:{threshold:20000,nB:3,costA:1000,costB:600}
 };
-function calculate(x){
- const value=x.threshold/20;
- const runs=Array.from({length:10},(_,i)=>{
- const b=i>=10-x.nB;
- return {group:b?'B':'A', nmb:value-(b?x.costB:x.costA)};
+function toy(x){return Array.from({length:10},(_,i)=>i>=10-x.nB?{q:.05,c:x.costB,group:'B'}:{q:.05,c:x.costA,group:'A'});}
+function simulated(){
+ let state=3617;
+ const uniform=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return (state+.5)/4294967296;};
+ return Array.from({length:1000},()=>{
+  const r=Math.sqrt(-2*Math.log(uniform())), a=2*Math.PI*uniform();
+  const z=r*Math.cos(a), w=r*Math.sin(a);
+  return {q:.04+.055*z,c:850+1200*(.55*z+Math.sqrt(1-.55**2)*w)};
  });
- return {value,runs,avg:runs.reduce((s,r)=>s+r.nmb,0)/10,
- wins:runs.filter(r=>r.nmb>0).length, ties:runs.filter(r=>r.nmb===0).length};
 }
-const byId=k=>document.getElementById(k);
+function evaluate(ds,t){
+ let wins=0, losses=0, ties=0, sum=0;
+ for(const d of ds){const n=t*d.q-d.c;sum+=n;if(n>EPS)wins++;else if(n< -EPS)losses++;else ties++;}
+ return {wins,losses,ties,avg:sum/ds.length};
+}
+const counts=(m,n)=>[m.wins/n,m.losses/n,m.ties/n];
+function steps(ds){
+ const ts=[...new Set([0,MAX,...ds.map(d=>d.q===0?NaN:d.c/d.q).filter(t=>t>0&&t<MAX)])].sort((a,b)=>a-b);
+ return ts.slice(1).map((hi,i)=>[ts[i],hi,counts(evaluate(ds,(ts[i]+hi)/2),ds.length)]);
+}
+const sample=simulated();
+const by=k=>document.getElementById(k);
 const number=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});
-const signed=x=>(x<0?'−':x>0?'+':'')+'£'+number.format(Math.abs(x));
-const form={};
+const signed=x=>(x< -EPS?'−':x>EPS?'+':'')+'£'+number.format(Math.abs(x)<EPS?0:Math.abs(x));
+const gbp=x=>(x<0?'−':'')+'£'+number.format(Math.abs(x));
+const percent=x=>number.format(100*x)+'%';
+const teal='#006b67',orange='#99501e',slate='#526580';
+const form={}, blocks={};
 for(const [key,label,min,max,step] of config){
  const node=document.createElement('div');node.className='box';
  node.innerHTML='<label for="'+key+'">'+label+'</label><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+presets.base[key]+'"><output id="'+key+'-out" for="'+key+'"></output>';
- byId('controls').append(node);form[key]=byId(key);form[key].addEventListener('input',render);
+ by('controls').append(node);blocks[key]=node;form[key]=by(key);form[key].addEventListener('input',render);
 }
 for(const b of document.querySelectorAll('[data-preset]')){
  b.addEventListener('click',()=>{for(const [k] of config)form[k].value=presets[b.dataset.preset][k];render();});
 }
+by('mode').addEventListener('change',render);
+const L=82,R=517,T=20,B=289;
+const line=(x1,y1,x2,y2,attrs='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+const text=(x,y,val,attrs='')=>'<text x="'+x+'" y="'+y+'" fill="#244259" font-size="14" '+attrs+'>'+val+'</text>';
+const dot=(x,y,r,fill,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>';
+function axes(xt,yt,x,y,xf,yf,xlabel,ylabel){
+ let s='';
+ for(const v of xt){s+=line(x(v),T,x(v),B,'class="guide"')+text(x(v),B+20,xf(v),'text-anchor="middle"');}
+ for(const v of yt){s+=line(L,y(v),R,y(v),'class="guide"')+text(L-8,y(v)+4,yf(v),'text-anchor="end"');}
+ return s+line(L,T,L,B,'class="zero"')+line(L,B,R,B,'class="zero"')+
+ text((L+R)/2,333,xlabel,'text-anchor="middle"')+text(17,(T+B)/2,ylabel,'text-anchor="middle" transform="rotate(-90 17 '+(T+B)/2+')"');
+}
+function ticks(lo,hi,step){return Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>Math.round((lo+i*step)*10000)/10000);}
+function plane(ds,t,joint){
+ const qmin=Math.min(0,...ds.map(d=>d.q)),qmax=Math.max(0,...ds.map(d=>d.q));
+ const cmin=Math.min(0,...ds.map(d=>d.c)),cmax=Math.max(0,...ds.map(d=>d.c));
+ const dq=joint ? 0.1 : 0.025;
+ const dc=cmax-cmin>5000?2000:cmax-cmin>2500?1000:500;
+ const xl=Math.floor(qmin/dq)*dq-dq, xr=Math.ceil(qmax/dq)*dq+dq;
+ const yl=Math.floor(cmin/dc)*dc-dc, yr=Math.ceil(cmax/dc)*dc+dc;
+ const x=v=>L+(R-L)*(v-xl)/(xr-xl),y=v=>B-(B-T)*(v-yl)/(yr-yl);
+ let s='<title>Cost-effectiveness plane at '+gbp(t)+' per QALY</title><defs><clipPath id="panel"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'"/></clipPath></defs>';
+ s+=axes(ticks(xl,xr,dq),ticks(yl,yr,dc),x,y,v=>number.format(v),gbp,'Extra QALYs per patient','Extra cost per patient');
+ s+=line(x(0),T,x(0),B,'class="zero"')+line(L,y(0),R,y(0),'class="zero"');
+ s+='<g clip-path="url(#panel)">'+line(x(xl),y(t*xl),x(xr),y(t*xr),'stroke="#213852" stroke-width="2.3" stroke-dasharray="7 5"');
+ const groups=new Map();
+ for(const d of ds){const k=d.q+','+d.c;const row=groups.get(k);if(row)row.count++;else groups.set(k,{...d,count:1});}
+ for(const d of groups.values()){
+  const n=t*d.q-d.c, c=n>EPS?teal:n< -EPS?orange:slate;
+  if(joint)s+=dot(x(d.q),y(d.c),2.5,c,'opacity=".48"');
+  else{
+   s+=dot(x(d.q),y(d.c),d.count>1?12:7,c,'stroke="#fff" stroke-width="1.5"');
+   if(d.count>1)s+='<text x="'+x(d.q)+'" y="'+(y(d.c)+4)+'" text-anchor="middle" font-size="12" fill="white">'+d.count+'</text>';
+  }
+ }
+ return s+'</g>';
+}
+function ceac(ds,t,rows){
+ const x=v=>L+(R-L)*v/MAX, y=v=>B-(B-T)*v;
+ const m=counts(evaluate(ds,t),ds.length);
+ let s='<title>Cost-effectiveness acceptability curves. At '+gbp(t)+': new treatment '+percent(m[0])+', standard care '+percent(m[1])+', tied '+percent(m[2])+'.</title>';
+ s+=axes([0,10000,20000,30000,40000],[0,.25,.5,.75,1],x,y,v=>v===0?'£0':'£'+v/1000+'k',percent,'Value per extra QALY','Share of draws');
+ s+=line(x(t),T,x(t),B,'stroke="#506a83" stroke-dasharray="5 4"');
+ for(const [i,c] of [[0,teal],[1,orange]]){
+  const d=rows.map(([lo,hi,p],j)=>(j===0?'M'+x(lo)+' '+y(p[i]):'V'+y(p[i]))+'H'+x(hi)).join('');
+  s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5"'+(i?' stroke-dasharray="5 3"':'')+'/>';
+  s+=dot(x(t),y(m[i]),i===0?6:3.6,c,'stroke="#fff" stroke-width="1.2"');
+ }
+ if(m[2]>0)s+='<rect x="'+(x(t)-4)+'" y="'+(y(m[2])-4)+'" width="8" height="8" fill="'+slate+'" stroke="white"/>';
+ return s;
+}
+let cachedKey='', cachedRows=[];
 function render(){
- const x={};for(const [k] of config){x[k]=Number(form[k].value);byId(k+'-out').textContent=number.format(x[k]);}
- const m=calculate(x);
- byId('tiles').innerHTML=m.runs.map((r,i)=>'<li class="'+(r.nmb>0?'win':r.nmb<0?'lose':'tie')+'"><small>Run '+(i+1)+' · '+r.group+'</small>'+signed(r.nmb)+'</li>').join('');
- byId('avg').textContent=signed(m.avg);
- byId('share').textContent=(m.wins*10)+'%';
- byId('readout').textContent=m.wins+' of 10 runs favour the new treatment; '+m.ties+' tie. On average, '+(m.avg>0?'the new treatment has higher net benefit.':m.avg<0?'standard care has higher net benefit.':'both options have the same net benefit.');
- byId('arithmetic').textContent='The health gain is worth £'+number.format(m.value)+' per patient. Group A: '+signed(m.value-x.costA)+' in '+(10-x.nB)+' runs. Group B: '+signed(m.value-x.costB)+' in '+x.nB+' runs.';
+ const isJoint=by('mode').value==='joint',x={};
+ for(const [k] of config){x[k]=Number(form[k].value);by(k+'-out').textContent=number.format(x[k]);blocks[k].hidden=isJoint&&k!=='threshold';}
+ by('presets').hidden=isJoint;by('tiles').hidden=isJoint;by('toy-math').hidden=isJoint;
+ by('mode-note').textContent=isJoint?'A fixed, simulated set of 1,000 paired draws. Both extra costs and extra QALYs vary and are positively correlated. Changing the threshold reclassifies the same draws; it does not rerun the model.':'In the ten-run example, try “Same 30%, lower gains”. The chance of winning stays at 30%, but the mean drops from +£50 to −£10 at £20,000 per QALY.';
+ const ds=isJoint?sample:toy(x), m=evaluate(ds,x.threshold), n=ds.length;
+ const key=isJoint?'joint':[x.nB,x.costA,x.costB].join('/');
+ if(key!==cachedKey){cachedRows=steps(ds);cachedKey=key;}
+ by('tiles').innerHTML=isJoint?'':ds.map((d,i)=>{const r=x.threshold*d.q-d.c;return '<li class="'+(r>EPS?'win':r< -EPS?'lose':'tie')+'"><small>Run '+(i+1)+' · '+d.group+'</small>'+signed(r)+'</li>';}).join('');
+ by('avg').textContent=signed(m.avg);
+ by('share').textContent=percent(m.wins/n);
+ by('readout').textContent='At '+gbp(x.threshold)+' per QALY: new treatment wins in '+m.wins+' of '+number.format(n)+' draws ('+percent(m.wins/n)+'); standard care wins in '+m.losses+' ('+percent(m.losses/n)+'); '+m.ties+' tie. On average, '+(m.avg>EPS?'the new treatment has higher net benefit.':m.avg< -EPS?'standard care has higher net benefit.':'both options have the same net benefit.');
+ by('arithmetic').textContent='The health gain is worth '+gbp(x.threshold/20)+' per patient. Group A: '+signed(x.threshold/20-x.costA)+' in '+(10-x.nB)+' runs. Group B: '+signed(x.threshold/20-x.costB)+' in '+x.nB+' runs.';
+ by('plane').innerHTML=plane(ds,x.threshold,isJoint);
+ by('ceac').innerHTML=ceac(ds,x.threshold,cachedRows);
 }
 render();
 </script></body></html>
