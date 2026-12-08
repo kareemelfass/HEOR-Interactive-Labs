@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive HEOR tutorial on memoryless Markov models, tunnel states, model calibration, and cost-effectiveness.">
+<title>When Markov Models Need Memory | HEOR Interactive Labs</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{color-scheme:light;--navy:#12304c;--teal:#087b78;--gold:#f5c66f;--ink:#182c41;--muted:#50677d;--line:#d4e3ed;--blue:#3559a8}
+*{box-sizing:border-box}body{margin:0;background:#f0f5f9;color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:#146278;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #287ac0;outline-offset:2px}
+.hero{padding:48px max(5vw,16px);background:linear-gradient(125deg,#122b45,#174c63);color:white}.hero>div,main,footer{max-width:1060px;margin:auto}.hero a{color:#c8f6f2}.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;margin:15px 0}.hero p{max-width:64ch}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}nav{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px}main,footer{width:calc(100% - 30px)}main{padding:22px 0}section{padding:clamp(17px,4vw,32px);margin:0 0 18px;background:white;border-radius:16px;border:1px solid var(--line)}h2,h3{color:var(--navy);line-height:1.25}h2{margin-top:0;font-size:clamp(1.35rem,4vw,1.9rem)}p{margin:10px 0 15px}.lead{font-weight:650;color:#235571}.note{border-left:4px solid var(--teal);background:#ebf7f6;padding:12px 15px;margin:16px 0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}.box{border:1px solid var(--line);background:#f8fbfd;padding:13px 16px;border-radius:10px}.box h3{margin:0 0 8px}.steps{font-weight:650;color:#175866}.step{display:inline-block;padding:2px 7px;background:#e1f1f2;border-radius:5px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}button{min-height:42px;cursor:pointer;font:inherit;font-weight:650;border-radius:7px;border:1px solid #bed0de;padding:7px 11px;background:white;color:var(--navy)}button[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}
+fieldset{margin:0;border:0;padding:0}legend{font-weight:700;margin-bottom:8px}.control{padding:8px 12px;border:1px solid var(--line);border-radius:8px}label{display:block;font-weight:650}input[type=range]{width:100%;accent-color:var(--teal);display:block;margin:8px 0}output{font-weight:750;color:#135e67}.tag{display:block;color:var(--muted);font-size:.87rem}.numbers{margin-top:16px}.money{font-size:1.55rem;font-weight:750;margin:0;color:var(--navy)}.nmb{color:#08635c}.negative{color:#a03343}.chart{display:block;width:100%;height:auto;max-height:385px}.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.9rem}.key{display:inline-block;width:24px;margin-right:5px;vertical-align:middle;border-top:3px solid var(--blue)}.teal{border-color:var(--teal)}.dash{border-top-style:dashed}.table-wrap,.equation{overflow-x:auto}.table-wrap{border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:.88rem}caption{text-align:left;padding:8px;color:var(--muted)}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}thead{background:#e7f1f7}details{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;font-weight:650}footer{padding:8px 0 30px;color:var(--muted)}@media(max-width:480px){.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:.76rem}}
+</style>
+</head>
+<body>
+<header class="hero"><div><a href="../">← HEOR Interactive Labs</a><p class="eyebrow">Model structure · Interactive tutorial</p><h1>When Markov Models Need Memory</h1><p>Two models agree on how many people have a recurrence by year 5. Can they disagree on whether the same intervention is cost-effective?</p>
+<nav aria-label="Tutorial sections"><a href="#intuition">Intuition</a><a href="#experiment">Experiment</a><a href="#calculations">Worked example</a><a href="#checks">Model checks</a></nav></div></header>
+<main>
+<section id="intuition"><h2>1. What does “memory” mean?</h2><p class="lead">The state name alone may not tell you what happens next.</p>
+<p>Imagine everyone has just had the same index event. Among people still recurrence-free, recurrence risk is 30% during the first year and 8% in each later year. Calling both groups simply “recurrence-free” hides a difference that matters for an intervention aimed at the first year.</p>
+<div class="two"><div class="box"><h3>Memoryless comparator</h3><p class="steps"><span class="step">Recurrence-free</span> → <span class="step">First recurrence</span></p><p>One recurrence-free state with the same untreated transition probability in every cycle. Those who do not recur stay in that state.</p></div>
+<div class="box"><h3>Tunnel-state alternative</h3><p class="steps"><span class="step">First year after index</span> → <span class="step">Later years</span></p><p>Both boxes can lead to first recurrence. People who do not recur in the first year move to the later-years state. This short tunnel records time since entering the recurrence-free state.</p></div></div>
+<p class="note"><strong>Two different clocks.</strong> Calendar or simulation time advances for everyone together. Time in state starts when each person enters that state. They coincide in this lab because all start together. With staggered entry, two people in the same calendar year can have different time in state. The treatment effect here is also tied to the first year after the index event.</p>
+</section>
+<section id="experiment"><h2>2. Change the assumptions</h2><p class="lead">Keep five-year untreated recurrence matched. See what changes when the first-year risk changes.</p>
+<p>Start with the default, then try equal risks or no treatment effect as checks. The controls use synthetic inputs, not clinical estimates. All values below are per patient.</p>
+<div class="pills" aria-label="Scenario presets"><button type="button" data-preset="base" aria-pressed="true">Default: early risk spike</button><button type="button" data-preset="equal" aria-pressed="false">Equal annual risks</button><button type="button" data-preset="none" aria-pressed="false">No treatment effect</button><button type="button" data-preset="late" aria-pressed="false">Higher later risk</button></div>
+<fieldset><legend>Model inputs</legend><div class="three" id="controls"></div></fieldset><noscript>Enable JavaScript to use the simulator.</noscript>
+<div class="two numbers" id="results" aria-live="polite"></div><p class="note" id="insight"></p>
+<h3>Cumulative first recurrence</h3><p class="tag">Solid lines are untreated. Dashed lines show intervention. When inputs match, lines overlap.</p>
+<div class="legend"><span><i class="key"></i>Memoryless, untreated</span><span><i class="key dash"></i>Memoryless, intervention</span><span><i class="key teal"></i>Tunnel, untreated</span><span><i class="key teal dash"></i>Tunnel, intervention</span></div>
+<svg id="chart" class="chart" viewBox="0 0 560 260" role="img" aria-label="Cumulative first recurrence over five years. Exact values follow in the worked table."></svg>
+</section>
+<section id="calculations"><h2>3. Follow the calculation</h2><p class="lead">Calibration matches the endpoint, not the path taken to reach it.</p>
+<p>Let \(p_1\) be the untreated risk in year 1 and \(p_L\) the untreated risk in each later year among people who have not yet had a recurrence. Match the memoryless model to exactly the same untreated year-5 recurrence:</p>
+<div class="equation">\[S_5=(1-p_1)(1-p_L)^4,\qquad p_{\mathrm{constant}}=1-S_5^{1/5}.\]</div>
+<p>For a given model and arm, let \(q_t\) be the conditional risk for year \(t\), \(S_0=1\) the starting recurrence-free share, and \(E_t\) the share experiencing a first recurrence in year \(t\). The intervention multiplies the model's year-1 conditional probability by a risk ratio, not a hazard ratio. It has no effect on conditional risk in years 2–5.</p>
+<div class="equation">\[q_1^{\mathrm{int}}=q_1^{\mathrm{ctrl}}\times RR,\qquad E_t=S_{t-1}q_t,\qquad S_t=S_{t-1}-E_t.\]</div>
+<p id="first-year"></p>
+<div class="table-wrap" tabindex="0" aria-label="Scrollable year-by-year table"><table>
+<caption>Current inputs. Cumulative recurrence equals \(1-S_t\). Discount factor is applied at cycle end.</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Memoryless<br>new: control / int.</th><th scope="col">Tunnel<br>new: control / int.</th><th scope="col">Memoryless<br>cumulative: control / int.</th><th scope="col">Tunnel<br>cumulative: control / int.</th><th scope="col">Discount factor</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Changes are intervention minus control. Here the intervention has an upfront cost \(C_0\); each first recurrence incurs cost \(c\) and causes a one-off QALY loss \(\ell\) in its cycle. Common baseline QALYs cancel by construction.</p>
+<div class="equation">\[\Delta C=C_0+\sum_{t=1}^{5}\frac{c(E_t^{\mathrm{int}}-E_t^{\mathrm{ctrl}})}{(1+d)^t},\qquad \Delta Q=-\sum_{t=1}^{5}\frac{\ell(E_t^{\mathrm{int}}-E_t^{\mathrm{ctrl}})}{(1+d)^t}.\]</div>
+<div class="equation">\[\Delta NMB=\lambda\Delta Q-\Delta C.\]</div>
+<p>Positive incremental net monetary benefit (NMB) favours the intervention at the selected willingness to pay \(\lambda\); negative NMB favours control. At the same threshold, different recurrence paths can change the decision. The year-1 absolute risk reduction is larger when more first recurrences occur during the only year in which the intervention works.</p>
+</section>
+<section id="checks"><h2>4. What should a model validator ask?</h2><p class="lead">Agreement at the calibration target is not evidence that either model is right.</p>
+<ul><li>Do interval or time-since-event data support an early risk spike? Compare modelled curves with observed follow-up, not just year 5.</li><li>Is the effect defined on the same scale as the evidence (here, a risk ratio for a one-year conditional probability)? When does it start, and how long is it supported?</li><li>Do conclusions change if you model a smoother pattern with more tunnel states, vary the number of years with treatment benefit, or test an alternative structure?</li><li>For a real model, consider competing mortality, repeated events, ongoing consequences, heterogeneity and longer horizons where relevant. Here recurrence is absorbing for first-event accounting; the lab does not model a subsequent pathway.</li></ul>
+<div class="two"><div class="box"><h3>What the tunnel adds</h3><p>It captures duration without simulating each patient. The expanded model is still Markov conditional on its current, more informative state. More tunnel states may be useful when risk changes over several intervals, but they require more evidence and implementation checks.</p></div>
+<div class="box"><h3>When to consider alternatives</h3><p>A cycle-specific matrix can represent a shared calendar-time effect. If risks depend on more complex histories, consider continuous-time semi-Markov or individual simulation, if justified by the evidence and the decision problem.</p></div></div>
+<h3>Check your understanding</h3>
+<details><summary>If the two annual untreated risks are equal, will the models disagree?</summary><p>No. Their annual risks are identical, so with the same effect, cost and discount assumptions, their results match. Try “Equal annual risks.”</p></details>
+<details><summary>If RR = 1, why can incremental NMB still be negative?</summary><p>There is no change in recurrence or QALYs, but the intervention still costs money at baseline. With the default upfront cost, both incremental NMBs are −£350.</p></details>
+<details><summary>What can you conclude from matching year-5 recurrence?</summary><p>Both models meet that calibration target. You cannot conclude that they predict the same early recurrences, treatment benefit, or cost-effectiveness.</p></details>
+<h3>Sources</h3><ol><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9844995/">Alarid-Escudero et al. A Tutorial on Time-Dependent Cohort State-Transition Models in R</a> (state-residence versus simulation time and tunnel states).</li><li><a href="https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2">NICE technology appraisal manual: economic evaluation</a> (reference-case discounting; this lab adopts 3.5% for both costs and outcomes as its default).</li></ol></section>
+</main><footer>HEOR Interactive Labs · Kareem El-Fass · Synthetic worked example</footer>
+<script>
+'use strict';
+function calculate(x){
+  const p=1-Math.pow((1-x.early)*(1-x.later)**4,1/5);
+  function model(risks){
+    function arm(treated){
+      let s=1;
+      return risks.map((risk,i)=>{
+        const q=risk*(treated&&i===0?x.rr:1);
+        const e=s*q; s-=e;
+        return {q,e,s,d:1/(1+x.discount)**(i+1)};
+      });
+    }
+    const ctrl=arm(false),int=arm(true);
+    const avoided=ctrl.reduce((total,a,i)=>total+(a.e-int[i].e)*a.d,0);
+    const dc=x.price-x.eventCost*avoided,dq=x.loss*avoided;
+    return {ctrl,int,dc,dq,nmb:x.wtp*dq-dc};
+  }
+  return {p, flat:model(Array(5).fill(p)),tunnel:model([x.early,...Array(4).fill(x.later)])};
+}
+const defs=[
+ ['early','Year-1 untreated risk (%)',0,100,1,30,'Tunnel only'],
+ ['later','Later annual untreated risk (%)',0,100,1,8,'Years 2–5, tunnel only'],
+ ['rr','Year-1 treatment risk ratio',0,1,.01,.60,'1 means no effect on risk'],
+ ['price','Upfront intervention cost (£)',0,2000,10,350,'Time zero, not discounted'],
+ ['eventCost','Cost per recurrence (£)',0,20000,100,4000,'One-off amount'],
+ ['loss','QALY loss per recurrence',0,1,.01,.10,'One-off amount'],
+ ['discount','Annual discount rate (%)',0,10,.1,3.5,'Costs and QALY effects'],
+ ['wtp','Willingness to pay (£/QALY)',0,50000,500,20000,'NMB decision threshold']
+];
+const presets={base:{},equal:{early:8,later:8},none:{rr:1},late:{early:8,later:30}};
+const controls=document.getElementById('controls'), form={};
+for(const [key,label,min,max,step,value,hint] of defs){
+ const el=document.createElement('div'); el.className='control';
+ el.innerHTML='<label for="'+key+'">'+label+'</label><input id="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" aria-describedby="'+key+'-hint"><output id="'+key+'-out" for="'+key+'"></output><span class="tag" id="'+key+'-hint">'+hint+'</span>';
+ controls.append(el); form[key]=el.querySelector('input');
+ form[key].addEventListener('input',()=>{setPressed('');render();});
+}
+function setPressed(name){document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===name)));}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+ const name=b.dataset.preset; for(const [key,,,,,value] of defs)form[key].value=presets[name][key]??value;
+ setPressed(name);render();
+}));
+const number=(x,n=0)=>x.toLocaleString('en-GB',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>number(100*x,2)+'%';
+const pounds=(x,n=2)=>(x< -0.0000001?'−':'')+'£'+number(Math.abs(x),n);
+const clean=x=>Math.abs(x)<1e-10?0:x;
+function render(){
+ const inputs={}; for(const [key] of defs){const value=Number(form[key].value); inputs[key]=['early','later','discount'].includes(key)?value/100:value;document.getElementById(key+'-out').textContent=number(value,['rr','loss'].includes(key)?2:key==='discount'?1:0);}
+ const out=calculate(inputs), {flat,tunnel}=out;
+ function result(name,m){return '<div class="box"><h3>'+name+'</h3><p class="money '+(m.nmb< -1e-9?'negative':'nmb')+'">'+pounds(clean(m.nmb))+'</p><span class="tag">Incremental NMB</span><p>Δ cost: '+pounds(clean(m.dc))+' · Δ QALYs: '+number(clean(m.dq),6)+'</p><span class="tag">Five-year recurrence: '+pct(1-m.ctrl[4].s)+' untreated / '+pct(1-m.int[4].s)+' intervention</span></div>';}
+ document.getElementById('results').innerHTML=result('Memoryless Markov',flat)+result('Tunnel-state Markov',tunnel);
+ const diff=Math.abs(flat.nmb-tunnel.nmb),decision=m=>Math.abs(m.nmb)<1e-9?'tie':m.nmb>0?'intervention':'control';
+ document.getElementById('insight').textContent=diff<1e-9?'Both models give the same incremental NMB under these inputs.':decision(flat)!==decision(tunnel)?'Same untreated five-year recurrence. Different decisions at this threshold: memoryless favours '+decision(flat)+', tunnel state favours '+decision(tunnel)+'.':'Both models favour '+decision(flat)+' at this threshold, but incremental NMB differs by '+pounds(diff)+' per patient.';
+ document.getElementById('first-year').textContent='With these settings, the calibrated constant risk is '+pct(out.p)+'. In year 1 the intervention changes risk from '+pct(flat.ctrl[0].q)+' to '+pct(flat.int[0].q)+' in the memoryless model, and from '+pct(tunnel.ctrl[0].q)+' to '+pct(tunnel.int[0].q)+' in the tunnel model.';
+ const pair=(a,b)=>pct(a)+' / '+pct(b);
+ document.getElementById('rows').innerHTML=flat.ctrl.map((a,i)=>{const b=flat.int[i],c=tunnel.ctrl[i],d=tunnel.int[i];return '<tr><th scope="row">'+(i+1)+'</th><td>'+pair(a.e,b.e)+'</td><td>'+pair(c.e,d.e)+'</td><td>'+pair(1-a.s,1-b.s)+'</td><td>'+pair(1-c.s,1-d.s)+'</td><td>'+number(a.d,4)+'</td></tr>';}).join('');
+ draw(flat,tunnel);
+}
+function draw(flat,tunnel){
+ const chart=document.getElementById('chart'), y=p=>220-190*p, x=i=>62+94*i;
+ const guide=[0,.25,.5,.75,1].map(p=>'<line x1="62" y1="'+y(p)+'" x2="532" y2="'+y(p)+'" stroke="#dce6ed"/><text x="54" y="'+(y(p)+4)+'" text-anchor="end">'+Math.round(p*100)+'%</text>').join('');
+ const years=[0,1,2,3,4,5].map(i=>'<text x="'+x(i)+'" y="239" text-anchor="middle">'+i+'</text>').join('');
+ function curve(a,color,dash){const points=[[x(0),y(0)],...a.map((v,i)=>[x(i+1),y(1-v.s)])];return '<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3" '+(dash?'stroke-dasharray="7 5"':'')+'/>';}
+ chart.innerHTML='<title>Cumulative first recurrence by treatment and model</title><g fill="#39536c" font-size="12">'+guide+years+'<text x="297" y="256" text-anchor="middle">Year after index event</text></g>'+curve(flat.ctrl,'#3559a8',false)+curve(tunnel.ctrl,'#087b78',false)+curve(flat.int,'#3559a8',true)+curve(tunnel.int,'#087b78',true);
+}
+render();
+</script>
+</body>
+</html>
