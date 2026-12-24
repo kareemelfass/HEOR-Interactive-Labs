@@ -4,6 +4,17 @@ A growing collection of interactive, browser-based learning tools for **health e
 
 The focus is **learning by seeing and doing**: change model assumptions, follow calculations, inspect fitted and extrapolated curves, and see how methodological choices affect health economic models.
 
+## New interactive tutorials: practical modelling pitfalls
+
+- **[Odds ratio versus risk ratio](https://kareemelfass.github.io/HEOR-Interactive-Labs/odds-ratio-risk-ratio-lab/)**: Explore baseline risk and convert a compatible odds ratio to absolute risk.
+- **[Relative versus absolute benefit](https://kareemelfass.github.io/HEOR-Interactive-Labs/relative-absolute-benefit-lab/)**: Compare the same relative effect across different baseline risks and event-related QALY losses.
+- **[Median versus mean survival](https://kareemelfass.github.io/HEOR-Interactive-Labs/median-mean-survival-lab/)**: Change the survival tail and horizon while keeping both medians fixed.
+- **[Expected net benefit versus CEAC](https://kareemelfass.github.io/HEOR-Interactive-Labs/psa-expected-value-ceac-lab/)**: Explore paired PSA draws, the cost-effectiveness plane, CEAC and expected incremental net benefit.
+- **[Treatment duration versus PFS](https://kareemelfass.github.io/HEOR-Interactive-Labs/treatment-duration-pfs-lab/)**: Compare treatment stopping patterns and drug acquisition costs under identical PFS.
+- **[MAIC effective sample size](https://kareemelfass.github.io/HEOR-Interactive-Labs/maic-effective-sample-size-lab/)**: Change weights and inspect effective sample size and weight concentration.
+
+---
+
 ## Featured: Cost-effective in only 30% of runs?
 
 **[Open the interactive PSA tutorial](https://kareemelfass.github.io/HEOR-Interactive-Labs/psa-net-benefit-lab/)**

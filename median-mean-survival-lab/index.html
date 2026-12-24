@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same median, different mean survival | HEOR Interactive Labs</title>
+<style>
+:root{--navy:#132d46;--teal:#137b80;--gold:#c99d42;--paper:#f7f5f0;--line:#d9e1e3;--ink:#213b4e;--light:#e6f2f1;}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:#0a676b}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header{background:var(--navy);color:white;padding:42px 24px 40px;border-bottom:6px solid var(--gold)}.wrap{max-width:1080px;margin:0 auto}header .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:2.4px;font-weight:700;color:#e9cb8c}.headline{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.08;margin:16px 0;letter-spacing:-.045em;max-width:820px}header p{font-size:1.15rem;max-width:750px;color:#e5edee;margin:0}.hero{display:flex;gap:12px;align-items:stretch;margin:20px 0 0}.hero div{border:1px solid #526a7d;padding:13px 16px;border-radius:10px}.hero strong{font-size:1.6rem;display:block;line-height:1.2;color:#f0d69b}.hero small{color:#fff}
+main{padding:24px 18px 40px}.card{background:white;border-radius:15px;border:1px solid var(--line);padding:24px;margin:0 0 20px;box-shadow:0 5px 18px #132d4609}h2{font-size:1.5rem;color:var(--navy);line-height:1.2;margin:0 0 12px}h3{font-size:1.15rem;color:var(--navy);margin:18px 0 8px}p{margin:8px 0 12px}.eyebrow{color:#0e7075;font-size:.78rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control{background:#f1f7f7;padding:13px;border-radius:10px;margin-bottom:12px;display:block}.control label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:650}.control output{font-weight:800;color:#0a686a;white-space:nowrap}input[type=range]{width:100%;accent-color:var(--teal);margin:12px 0 5px;cursor:pointer}.control small{display:block;color:#516573}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button{font:inherit;font-size:.9rem;background:#fff;color:var(--navy);border:1px solid #8699a8;border-radius:8px;padding:8px 12px;font-weight:650;cursor:pointer}button:hover{background:#e5f2f2}button.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.chart-shell{background:#fff;padding:4px 0 0}svg{display:block;width:100%;height:auto}.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.85rem;color:#465d69;margin-bottom:10px}.key{display:inline-block;width:15px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}.key.gold{height:3px;background:var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{background:#f4f7f7;border:1px solid #e0e8e9;border-radius:12px;padding:14px}.metric small{font-size:.76rem;font-weight:700;color:#4b606b;display:block}.metric strong{display:block;font-size:1.35rem;color:var(--navy);line-height:1.25}.metric em{font-weight:700;font-size:.85rem;color:var(--teal);font-style:normal}.metric.delta{background:#fff8e9;border-color:#e6d1a4}.callout{background:var(--light);border-left:5px solid var(--teal);padding:12px 15px;margin-top:12px;border-radius:0 8px 8px 0}.callout strong{color:#0d5456}.subtle{font-size:.92rem;color:#4b606b}.table-wrap{overflow-x:auto}table{border-collapse:collapse;min-width:440px;width:100%;text-align:left;margin-top:12px}td,th{border-bottom:1px solid #e1e7e8;padding:9px 8px}th{background:#dff0ef;color:var(--navy)}td:nth-child(n+2),th:nth-child(n+2){text-align:right}details{border:1px solid var(--line);padding:13px 15px;border-radius:8px;margin:13px 0}summary{cursor:pointer;font-weight:750;color:var(--navy)}.math{font:1.06rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f5f7;padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}.quiz label{display:block;border:1px solid var(--line);border-radius:7px;padding:10px;margin:8px 0;cursor:pointer}.feedback{padding:10px 13px;border-radius:7px;background:#f1f5f7;margin-top:10px}.footer{text-align:center;font-size:.8rem;color:#516573;margin:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.metric.delta{grid-column:1/-1}header{padding:28px 20px}.card{padding:17px}main{padding:16px 12px}.hero strong{font-size:1.3rem}.hero div{padding:10px}.hero{flex-wrap:wrap}.chart-shell{margin:0 -5px}}@media print{header{background:white;color:var(--navy);border-bottom:2px solid var(--gold)}header p,header .tag,.hero strong,.hero small{color:var(--navy)}.card{box-shadow:none;break-inside:avoid}.buttons{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="tag">HEOR Interactive Labs · Survival analysis</div>
+<h1 class="headline">Same median survival.<br>Different life-years.</h1>
+<p>One time point cannot tell the whole survival story. Explore the area under the curve and see why the model horizon and the survival tail matter in health economics.</p>
+<div class="hero" aria-label="Default illustrative example"><div><strong>12 months</strong><small>Median in both arms</small></div><div><strong>+2 months</strong><small>Default restricted mean gain at 24 months</small></div><div><strong>+0.50 LY</strong><small>Default lifetime mean difference</small></div></div>
+</div></header>
+<main class="wrap">
+<section class="card">
+<div class="eyebrow">01 · Start with a question</div>
+<h2>If the median is identical, is there no survival benefit?</h2>
+<p>Imagine 100 comparable people in each treatment arm, followed from treatment initiation until death. At month 12, exactly half of each group remains alive. After that point, the two groups follow different paths.</p>
+<div class="grid"><div class="callout"><strong>Median survival</strong><br>The earliest time survival reaches 50%. It locates a specific point on the curve.</div><div class="callout"><strong>Mean survival</strong><br>The expected time alive per person. It includes survival before and after the median.</div></div>
+<p class="subtle">This is a synthetic teaching example: straight lines between specified survival points, not observed Kaplan–Meier data, a fitted survival model or evidence of treatment efficacy.</p>
+</section>
+<section class="card" id="lab">
+<div class="eyebrow">02 · Interactive experiment</div>
+<h2>Change the tail, not the median</h2>
+<div class="grid"><div>
+<div class="control"><label for="endB">Month survival B reaches 0% <output id="endLabel">48 months</output></label><input id="endB" type="range" min="18" max="72" step="1" value="48"><small>Treatment A always reaches zero at month 24. Both reach 50% at month 12.</small></div>
+<div class="control"><label for="horizon">Restricted horizon (τ) <output id="horLabel">24 months</output></label><input id="horizon" type="range" min="0" max="72" step="1" value="24"><small>We count survival only from month 0 to this horizon.</small></div>
+<div class="control"><label for="utility">Constant utility while alive <output id="utilLabel">0.75</output></label><input id="utility" type="range" min="0" max="1" step=".05" value=".75"><small>Optional simplified example; utility is assumed identical between arms, death = 0, no discounting.</small></div>
+<div class="buttons"><button class="primary" id="reset" type="button">Reset example</button><button id="bothEqual" type="button">Identical curves</button><button id="early" type="button">Horizon at median</button><button id="life" type="button">Full lifetime</button></div>
+</div><div class="chart-shell">
+<svg id="chart" viewBox="0 0 680 420" role="img" aria-labelledby="graphTitle graphDesc"></svg>
+<div class="legend"><span><i class="key" style="background:#137b80"></i>A: fixed tail</span><span><i class="key" style="background:#132d46"></i>B: adjustable tail</span><span><i class="key gold"></i>50% / median</span></div>
+</div></div>
+<div id="metrics" class="stats" aria-live="polite">
+<div class="metric"><small>A · RMST to horizon</small><strong id="rA">12.00 mo</strong><em id="lyA">1.000 LY</em></div>
+<div class="metric"><small>B · RMST to horizon</small><strong id="rB">14.00 mo</strong><em id="lyB">1.167 LY</em></div>
+<div class="metric delta"><small>Difference B − A · horizon</small><strong id="dR">+2.00 mo</strong><em id="dLY">+0.167 LY</em></div>
+<div class="metric"><small>Lifetime mean A</small><strong id="mA">12.00 mo</strong><em id="mALY">1.000 LY</em></div>
+<div class="metric"><small>Lifetime mean B</small><strong id="mB">18.00 mo</strong><em id="mBLY">1.500 LY</em></div>
+<div class="metric delta"><small>Lifetime difference B − A</small><strong id="dM">+6.00 mo</strong><em id="dMLY">+0.500 LY</em></div></div>
+<div class="callout" id="interpret" aria-live="polite"></div>
+</section>
+<section class="card">
+<div class="eyebrow">03 · Follow the numbers</div>
+<h2>How the area becomes time alive</h2>
+<p>Count up the proportion alive across time. If 50% survive during one whole month, that month contributes 0.5 months of expected survival per person. For straight-line segments, use a trapezoid: average height × width.</p>
+<div class="table-wrap"><table><thead><tr><th>Area segment (default)</th><th>Treatment A</th><th>Treatment B</th></tr></thead><tbody>
+<tr><td>0–12 months</td><td>(1 + 0.5)/2 × 12 = 9</td><td>9 months</td></tr>
+<tr><td>12–24 months</td><td>(0.5 + 0)/2 × 12 = 3</td><td>(0.5 + ⅓)/2 × 12 = 5</td></tr>
+<tr><td>24–48 months</td><td>0</td><td>(⅓ + 0)/2 × 24 = 4</td></tr>
+<tr><td><strong>Restricted mean at month 24</strong></td><td><strong>12 months</strong></td><td><strong>14 months</strong></td></tr>
+<tr><td><strong>Lifetime mean</strong></td><td><strong>12 months</strong></td><td><strong>18 months</strong></td></tr>
+</tbody></table></div>
+<p>The median difference is zero. The restricted mean difference to 24 months is 2 months. The lifetime difference is 6 months (0.50 life-years). Each is a valid summary of a different quantity.</p>
+<details><summary>Show equations and exact model construction</summary>
+<p>For time t in months and endpoint e &gt; 12, define a continuous piecewise-linear survivor function:</p>
+<div class="math">S(t) = 1 − t/24, 0 ≤ t ≤ 12<br>S(t) = 0.5 × (e − t)/(e − 12), 12 &lt; t &lt; e<br>S(t) = 0, t ≥ e</div>
+<p>Both survivor functions start at 1, decrease monotonically, remain nonnegative, and reach zero. The median, defined as inf{t : S(t) ≤ 0.5}, is 12 months for either e. The endpoint e is 24 for A and adjustable for B.</p>
+<div class="math">RMST(τ) = ∫₀^τ S(t) dt = E[min(T,τ)]<br>Mean survival = ∫₀^∞ S(t) dt = E[T]<br>Lifetime mean = 9 + (e − 12)/4 months<br>Life-years = area in months ÷ 12</div>
+<p>For empirical Kaplan–Meier curves, integration uses the observed step function, not a trapezoid between arbitrary points. Choose a restriction time with adequate follow-up when using trial estimates. Beyond observed follow-up, RMST is itself model-based when computed from extrapolated survival.</p></details>
+</section>
+<section class="card">
+<div class="eyebrow">04 · Health economic interpretation</div>
+<h2>Do the extra months equal extra QALYs?</h2>
+<p>Life-years (LYs) count time alive. Quality-adjusted life-years (QALYs) combine survival and health-related quality of life. In an actual model, states such as progression-free and progressed disease can have different utilities over time.</p>
+<p>In this deliberately simplified scenario, utility has one constant identical value for alive patients in both arms. The default 0.75 gives a <strong>0.125 undiscounted QALY gain</strong> through month 24 and <strong>0.375</strong> over the lifetime (0.50 × 0.75).</p>
+<div class="stats">
+<div class="metric"><small>Incremental undiscounted QALYs to horizon</small><strong id="qHor">+0.125</strong></div>
+<div class="metric"><small>Incremental undiscounted QALYs lifetime</small><strong id="qLife">+0.375</strong></div>
+<div class="metric delta"><small>Utility used in the illustration</small><strong id="qUtil">0.75</strong></div>
+</div>
+<div class="callout"><strong>Practical model check:</strong> If two survival curves match the median, compare their whole follow-up profile, mean survival, landmark survival, tail plausibility, and structural uncertainty. A long tail may yield substantially more projected life-years, but that does not prove clinical benefit or cost-effectiveness. Use external evidence, clinical expertise, utilities, costs and appropriate discounting in real evaluations.</div>
+</section>
+<section class="card quiz">
+<div class="eyebrow">05 · Knowledge check</div><h2>Can a median hide a survival difference?</h2>
+<p>Set the horizon to 12 months. Which statement is true in this lab?</p>
+<label><input type="radio" name="quiz" value="yes"> Both restricted means are 9 months because the curves coincide through 12 months.</label>
+<label><input type="radio" name="quiz" value="no"> Both restricted means must be 12 months because median survival is 12 months.</label>
+<button id="check" class="primary" type="button">Check answer</button><div id="feedback" class="feedback" role="status">Choose an answer above.</div>
+</section>
+<section class="card">
+<div class="eyebrow">06 · Sources and limitations</div><h2>Further reading</h2>
+<ol><li>Latimer NR. NICE Decision Support Unit (DSU), <a href="https://www.ncbi.nlm.nih.gov/books/NBK395885/">Technical Support Document 14: Survival analysis for economic evaluations alongside clinical trials</a> (2013), especially Chapter 2.1. Mean survival and the importance of credible extrapolation.</li><li>Royston P, Parmar MKB. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3922847/">Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome</a>. BMC Med Res Methodol. 2013;13:152. doi:10.1186/1471-2288-13-152.</li></ol>
+<p class="subtle">The educational curves and utility are invented, not trial data. They have no uncertainty intervals and do not validate an extrapolation method or support a real HTA submission. Actual economic modelling may use other-cause mortality, different health states, varying utility and discounting.</p>
+</section>
+<footer class="footer">HEOR Interactive Labs · Median vs mean survival · Standalone offline tutorial</footer>
+</main>
+<script>
+"use strict";
+const median=12;
+function survival(t,end){if(t<=0)return 1;if(t<=median)return 1-t/24;if(t>=end)return 0;return .5*(end-t)/(end-median);}
+function rmst(tau,end){if(tau<=0)return 0;const a=Math.min(tau,median);let area=a*(1+survival(a,end))/2;if(tau>median){const b=Math.min(tau,end);area+=(b-median)*(.5+survival(b,end))/2;}return area;}
+function calculate(h,b,u){let a=rmst(h,24),c=rmst(h,b),ma=rmst(24,24),mb=rmst(b,b);return {a,c,ma,mb,d:c-a,dm:mb-ma,q:(c-a)/12*u,ql:(mb-ma)/12*u}}
+function signed(v,d){return (v>0?'+':'')+(Math.abs(v)<1e-12?0:v).toFixed(d)}
+const by=id=>document.getElementById(id);
+function graph(h,b){
+ const W=680,H=420,L=76,R=26,T=25,B=61, pw=W-L-R,ph=H-T-B,max=72,x=t=>L+pw*t/max,y=p=>T+ph*(1-p);
+ let parts=['<title id="graphTitle">Treatment A and B overall survival curves</title>','<desc id="graphDesc">Both have median survival 12 months. The shaded area counts expected months alive up to month '+h+'. Treatment B reaches zero at month '+b+'.</desc>'];
+ for(let p=0;p<=100;p+=25){let yy=y(p/100);parts.push('<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e2e9eb"/>','<text x="'+(L-10)+'" y="'+(yy+5)+'" text-anchor="end" font-size="18" fill="#4b606b">'+p+'%</text>');}
+ for(let t=0;t<=max;t+=12){let xx=x(t);parts.push('<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+y(0)+'" stroke="#edf0f1"/>','<text x="'+xx+'" y="'+(y(0)+24)+'" font-size="18" text-anchor="middle" fill="#4b606b">'+t+'</text>');}
+ const pts=(end,stop)=>{let list=[0,12,end,stop].filter(v=>v<=stop&&v>=0);return [...new Set(list)].sort((a,b)=>a-b).map(t=>x(t)+','+y(survival(t,end))).join(' ')};
+ if(h>0){parts.push('<polygon points="'+x(0)+','+y(0)+' '+pts(b,h)+' '+x(h)+','+y(0)+'" fill="#132d46" fill-opacity=".13"/>','<polygon points="'+x(0)+','+y(0)+' '+pts(24,h)+' '+x(h)+','+y(0)+'" fill="#137b80" fill-opacity=".25"/>');}
+ parts.push('<line x1="'+L+'" y1="'+y(.5)+'" x2="'+x(12)+'" y2="'+y(.5)+'" stroke="#c99d42" stroke-width="3" stroke-dasharray="7 5"/>','<line x1="'+x(12)+'" y1="'+T+'" x2="'+x(12)+'" y2="'+y(0)+'" stroke="#c99d42" stroke-width="3" stroke-dasharray="7 5"/>','<polyline points="'+pts(24,max)+'" fill="none" stroke="#137b80" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>','<polyline points="'+pts(b,max)+'" fill="none" stroke="#132d46" stroke-width="4" stroke-dasharray="10 5" stroke-linecap="round" stroke-linejoin="round"/>','<circle cx="'+x(12)+'" cy="'+y(.5)+'" r="7" fill="#c99d42" stroke="#fff" stroke-width="2"/>','<line x1="'+x(h)+'" y1="'+T+'" x2="'+x(h)+'" y2="'+y(0)+'" stroke="#a17b2e" stroke-width="2" stroke-dasharray="4 4"/>','<text x="'+Math.min(Math.max(x(h),L+45),W-R-40)+'" y="17" font-size="17" text-anchor="middle" fill="#86621e" font-weight="700">τ = '+h+'</text>','<text x="'+(L+10)+'" y="'+(y(.5)-14)+'" font-size="16" fill="#89651f" font-weight="700">Same median: 12</text>','<line x1="'+L+'" y1="'+y(0)+'" x2="'+(W-R)+'" y2="'+y(0)+'" stroke="#8394a0"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+y(0)+'" stroke="#8394a0"/>','<text x="'+(L+pw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="19" font-weight="600" fill="#132d46">Time (months)</text>','<text x="18" y="'+(T+ph/2)+'" text-anchor="middle" font-size="18" fill="#132d46" font-weight="600" transform="rotate(-90 18 '+(T+ph/2)+')">Overall survival</text>');
+ by('chart').innerHTML=parts.join('');
+}
+function update(){
+ const h=+by('horizon').value,b=+by('endB').value,u=+by('utility').value,result=calculate(h,b,u);
+ by('endLabel').value=b+' months';by('horLabel').value=h+' months';by('utilLabel').value=u.toFixed(2);
+ for(const [id,v,d,unit,sgn] of [['rA',result.a,2,' mo',false],['rB',result.c,2,' mo',false],['lyA',result.a/12,3,' LY',false],['lyB',result.c/12,3,' LY',false],['dR',result.d,2,' mo',true],['dLY',result.d/12,3,' LY',true],['mA',result.ma,2,' mo',false],['mB',result.mb,2,' mo',false],['mALY',result.ma/12,3,' LY',false],['mBLY',result.mb/12,3,' LY',false],['dM',result.dm,2,' mo',true],['dMLY',result.dm/12,3,' LY',true],['qHor',result.q,3,'',true],['qLife',result.ql,3,'',true],['qUtil',u,2,'',false]]){by(id).textContent=(sgn?signed(v,d):v.toFixed(d))+unit;}
+ const msg=Math.abs(result.d)<1e-12?'There is no restricted mean difference to this horizon.':('B '+(result.d>0?'gains ':'loses ')+Math.abs(result.d).toFixed(2)+' expected months relative to A through month '+h+'.');
+ by('interpret').textContent='The median stays at 12 months in both arms. '+msg+' The lifetime mean difference is '+signed(result.dm,2)+' months. Shading shows survival accumulated before the selected horizon.';
+ graph(h,b);
+}
+for(const id of ['horizon','endB','utility'])by(id).addEventListener('input',update);
+by('reset').addEventListener('click',()=>{by('endB').value=48;by('horizon').value=24;by('utility').value=.75;update()});
+by('bothEqual').addEventListener('click',()=>{by('endB').value=24;update()});
+by('early').addEventListener('click',()=>{by('horizon').value=12;update()});
+by('life').addEventListener('click',()=>{by('horizon').value=Math.max(24,+by('endB').value);update()});
+by('check').addEventListener('click',()=>{let checked=document.querySelector('input[name=quiz]:checked');by('feedback').textContent=!checked?'Please choose an answer.':checked.value==='yes'?'Correct! Both areas are (1 + 0.5)/2 × 12 = 9 months.':'Not quite. The median identifies when 50% remain alive. The area up to month 12 is 9 months.';});
+update();
+</script>
+</body>
+</html>

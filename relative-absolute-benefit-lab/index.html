@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same relative effect, different absolute benefit | HEOR Interactive Labs</title>
+<style>
+:root{--navy:#132d46;--teal:#137b80;--gold:#c99d42;--paper:#f7f5ef;--ink:#152d40;--muted:#526575;--line:#dae3e2;--white:#fff;--soft:#eaf4f1}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.56 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:42px 20px 45px;border-bottom:6px solid var(--gold)}
+.wrap{max-width:1090px;margin:auto}header .label{letter-spacing:.14em;text-transform:uppercase;font-size:.73rem;color:#e4c779;font-weight:800}
+h1{font-size:clamp(2.15rem,5.1vw,3.7rem);line-height:1.08;letter-spacing:-.035em;max-width:880px;margin:.4em 0 .3em}
+header p{font-size:1.05rem;color:#e0eaf2;max-width:750px;margin:0}
+main{padding:24px 20px 70px}section{margin:22px 0}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 4px 12px #132d4608}
+h2{font-size:1.6rem;line-height:1.23;margin:0 0 .65em}h3{font-size:1.18rem;margin:0 0 .5em}p{margin:.4em 0 1em}
+.kicker{font-size:.74rem;letter-spacing:.10em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:.65em}
+.takeaway{background:var(--navy);color:white;padding:20px 23px;border-radius:12px;border-left:7px solid var(--gold)}
+.takeaway strong{color:#efcd71}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:17px 0}
+.control{background:#f6fbf9;border:1px solid #d7e9e5;padding:14px 16px;border-radius:10px}
+.control label{font-weight:700;display:flex;justify-content:space-between;align-items:start;gap:12px}.control output{font-weight:800;color:var(--teal);font-size:1.25rem;white-space:nowrap}
+.control small{display:block;color:var(--muted);font-size:.81rem;margin-top:2px}input[type=range]{width:100%;accent-color:var(--teal);margin:13px 0 4px;cursor:pointer}
+button{font:inherit;border:1px solid var(--teal);border-radius:8px;background:white;color:var(--teal);padding:9px 14px;cursor:pointer;font-size:.9rem;font-weight:700;min-height:44px}button:hover{background:#eaf4f1}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.primary{background:var(--teal);color:white}.primary:hover{background:#0a6064}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.metric{padding:11px 13px;background:var(--soft);border-radius:10px}.metric span{display:block;color:#305a61;font-size:.76rem;font-weight:700;line-height:1.25;min-height:2.1em}.metric b{display:block;font-size:1.7rem;line-height:1.25;color:var(--teal);letter-spacing:-.02em}.actual .metric b{font-variant-numeric:tabular-nums}
+.population{border-top:5px solid var(--teal)}.population.b{border-top-color:var(--gold)}
+.bar-row{display:grid;grid-template-columns:86px minmax(0,1fr) 57px;gap:9px;align-items:center;margin:8px 0;font-size:.82rem;font-weight:700}
+.track{height:18px;border-radius:4px;background:#edf2f3;overflow:hidden}.bar{height:100%;width:0;transition:width .12s ease}.controlbar{background:var(--navy)}.treatbar{background:var(--teal)}
+.chart-note{color:var(--muted);font-size:.78rem}.grid-note{font-size:.8rem;color:var(--muted);margin:.4em 0}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:260px;margin:10px auto}
+.dot{aspect-ratio:1;border-radius:50%;background:#e9eeee;border:1px solid #d9e1e1}
+.dot.event{background:var(--navy);border-color:var(--navy)}.dot.avoided{background:var(--gold);border-color:#ad8235}
+.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.callout{margin:15px 0 0;padding:14px;background:#f5ecd8;border-radius:9px;font-size:.94rem}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:var(--navy);color:white}tbody tr:nth-child(even){background:#f7fafa}code{font-family:ui-monospace,monospace;font-size:.93em}
+.formula{background:#edf5f3;border-radius:8px;padding:12px 16px;margin:10px 0;font-size:1rem;overflow-wrap:anywhere}.small{font-size:.85rem;color:var(--muted)}
+.steps{padding-left:1.4em}.steps li{padding:5px 0}.correct{padding:12px;background:#eaf4f1;border-radius:8px;margin-top:12px}.wrong{background:#faeddc}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+a{color:#096568;overflow-wrap:anywhere}
+@media(max-width:700px){.cols,.controls{grid-template-columns:1fr}main{padding:15px 14px 45px}.panel,.card{padding:17px}.metric b{font-size:1.5rem}header{padding:28px 18px}.bar-row{grid-template-columns:77px 1fr 49px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body><header><div class="wrap"><div class="label">HEOR Interactive Labs · Effect measures</div><h1>Same relative effect.<br>Different absolute benefit.</h1><p>A hands-on guide to why baseline risk changes the clinical and economic impact of a treatment, even when its risk ratio is identical.</p></div></header>
+<main class="wrap">
+<section class="takeaway"><strong>Key message:</strong> A 30% relative risk reduction prevents 3 events per 100 people if the comparator risk is 10%, but 15 per 100 if the comparator risk is 50%. Both calculations assume the same relative effect over one year.</section>
+<section class="panel">
+<div class="kicker">01 · Experiment</div><h2>Start with 100 people in each population</h2><p>Imagine a hypothetical adverse clinical event that can happen at most once over one year. Move the sliders to change each population’s comparator risk, the common treatment effect and the health loss caused by an event.</p>
+<div class="controls">
+<div class="control"><label for="riskA">Population A: comparator risk <output id="riskAOut" for="riskA">10%</output></label><input type="range" id="riskA" min="0" max="100" step="1" value="10"><small>Probability of at least one event with the comparator.</small></div>
+<div class="control"><label for="riskB">Population B: comparator risk <output id="riskBOut" for="riskB">50%</output></label><input type="range" id="riskB" min="0" max="100" step="1" value="50"><small>Same outcome and one-year horizon in a different population.</small></div>
+<div class="control"><label for="rr">Common risk ratio (RR) <output id="rrOut" for="rr">0.70</output></label><input type="range" id="rr" min="0" max="1" step=".01" value=".70"><small>Reduced event risk only (0–1); 1 means no risk change.</small></div>
+<div class="control"><label for="loss">QALY loss per event <output id="lossOut" for="loss">0.20</output></label><input type="range" id="loss" min="0" max="1" step=".01" value=".2"><small>Illustrative quality-adjusted life-year (QALY) loss within the year.</small></div>
+</div>
+<div class="btns"><button type="button" id="reset" class="primary">Reset original example</button><button type="button" id="equal">Same baseline risks</button><button type="button" id="none">No treatment effect</button><button type="button" id="lossZero">No event-related QALY loss</button></div>
+<div class="callout"><b id="rel">30% relative risk reduction</b> in both populations. <span id="interpretation">The comparator risk changes the absolute number of events prevented.</span></div>
+</section>
+<div class="cols" aria-live="polite">
+<section class="card population"><div class="kicker">Population A</div><h2>Comparator vs treatment</h2><div class="bar-row"><span>Comparator</span><div class="track"><div class="bar controlbar" id="barA0" style="width:10%"></div></div><span id="a0">10%</span></div><div class="bar-row"><span>Treatment</span><div class="track"><div class="bar treatbar" id="barA1" style="width:7%"></div></div><span id="a1">7%</span></div><p class="chart-note">Both risk bars use a common 0–100% scale.</p>
+<div class="metrics"><div class="metric"><span>Absolute reduction (percentage points)</span><b id="arrA">3.0</b></div><div class="metric"><span>QALY gain per patient from avoided events</span><b id="qalA">0.0060</b></div></div>
+<div class="dots" id="dotsA" role="img" aria-label="100-person illustrative expected count with 7 events remaining and 3 avoided"></div><div class="legend" aria-hidden="true"><span><i style="background:var(--navy)"></i>Events remaining</span><span><i style="background:var(--gold)"></i>Events avoided</span><span><i style="background:#e9eeee"></i>Comparator event-free</span></div><p class="grid-note" id="noteA">Expected: 3 fewer events per 100; dots rounded to nearest whole person.</p>
+</section>
+<section class="card population b"><div class="kicker">Population B</div><h2>Comparator vs treatment</h2><div class="bar-row"><span>Comparator</span><div class="track"><div class="bar controlbar" id="barB0" style="width:50%"></div></div><span id="b0">50%</span></div><div class="bar-row"><span>Treatment</span><div class="track"><div class="bar treatbar" id="barB1" style="width:35%"></div></div><span id="b1">35%</span></div><p class="chart-note">Both risk bars use a common 0–100% scale.</p>
+<div class="metrics"><div class="metric"><span>Absolute reduction (percentage points)</span><b id="arrB">15.0</b></div><div class="metric"><span>QALY gain per patient from avoided events</span><b id="qalB">0.0300</b></div></div>
+<div class="dots" id="dotsB" role="img" aria-label="100-person illustrative expected count with 35 events remaining and 15 avoided"></div><div class="legend" aria-hidden="true"><span><i style="background:var(--navy)"></i>Events remaining</span><span><i style="background:var(--gold)"></i>Events avoided</span><span><i style="background:#e9eeee"></i>Comparator event-free</span></div><p class="grid-note" id="noteB">Expected: 15 fewer events per 100; dots rounded to nearest whole person.</p>
+</section></div>
+<section class="panel"><div class="kicker">02 · Reproduce the result</div><h2>Follow the three calculations</h2>
+<p>Let <b>p₀</b> be the comparator risk, <b>p₁</b> the treated risk, and <b>L</b> the QALY loss from one event within the year. The model assumes a common causal risk ratio applied to compatible baseline risks.</p>
+<div class="formula"><b>Step 1. Treatment risk:</b> p₁ = p₀ × RR</div>
+<div class="formula"><b>Step 2. Absolute risk reduction (ARR):</b> p₀ − p₁ = p₀ × (1 − RR)</div>
+<div class="formula"><b>Step 3. Expected event-related incremental QALY gain per person:</b> (p₀ − p₁) × L</div>
+<div class="tablewrap"><table aria-label="Live calculation table"><thead><tr><th>Calculation</th><th>Population A</th><th>Population B</th></tr></thead><tbody id="calcTable">
+<tr><td>Comparator risk</td><td>10%</td><td>50%</td></tr><tr><td>Treated risk</td><td>7%</td><td>35%</td></tr><tr><td>Expected fewer people with event per 100</td><td>3</td><td>15</td></tr><tr><td>NNT (rounded up)</td><td>34</td><td>7</td></tr><tr><td>QALYs gained per person</td><td>0.0060</td><td>0.0300</td></tr>
+</tbody></table></div>
+<p class="small">Number needed to treat (NNT) = 1 / ARR when the ARR is positive, rounded upward to a whole person for display. It is a one-year comparative estimate; when ARR = 0 it is not finite. The dots depict illustrative expected counts, not observed patients or a claim about which individuals would have an event under both treatment strategies. Rounded categories in dots may differ from exact fractional risks.</p>
+<p class="small">A QALY is a quality-adjusted life year: one year in perfect health equals one QALY. An illustrative loss of 0.20 QALYs could arise from a 0.4 utility decrement lasting half a year. It is a fixed expected decrement here, not a claim that all events have the same health impact in reality.</p>
+</section>
+<section class="panel"><div class="kicker">03 · Learn by doing</div><h2>Try these three sensitivity experiments</h2><ol class="steps"><li>Set both comparator risks to the same value. What happens to the ARR and event-related QALY gains?</li><li>Keep risks different but set RR = 1. Do baseline risk differences alone create a treatment gain?</li><li>Reset the example. Set event-related QALY loss to zero. Does preventing the event still produce the modelled QALY gain from this event pathway?</li></ol><p>Check your intuition: using the original assumptions, which population has a five-times-larger expected reduction in people experiencing the event?</p>
+<div class="btns" role="group" aria-label="Knowledge check"><button type="button" data-answer="a">Population A</button><button type="button" data-answer="b">Population B</button><button type="button" data-answer="same">Same in both</button></div><div id="feedback" class="correct" hidden aria-live="polite"></div></section>
+<section class="panel"><div class="kicker">04 · From statistics to HEOR</div><h2>What changes the real-world conclusion?</h2>
+<ul class="steps"><li><b>Baseline risk is comparator-specific.</b> Use the target population, relevant comparator, same event definition and same horizon. Do not apply a risk ratio to an event rate, hazard or odds.</li><li><b>Relative effects may vary.</b> A common RR is an assumption, not something established by observing two different baseline risks. Assess treatment-effect heterogeneity, transportability and uncertainty in both RR and baseline risks.</li><li><b>QALY loss is not a universal constant.</b> Include timing, duration, severity, survival, repeated or competing events, background health and treatment harms in the real model. The example shows only an event-related pathway using a simplified one-year decision model.</li><li><b>Economic value requires costs too.</b> These calculations do not give an incremental cost-effectiveness ratio (ICER). Costs, all incremental QALYs and relevant decision thresholds would be needed. No discounting, recurring events or uncertainty distributions are modelled here.</li></ul>
+<div class="takeaway"><strong>Model-validation question:</strong> If the baseline event risk imported from another population is wrong, how does it change events prevented and incremental QALYs even if your relative treatment effect is correct?</div></section>
+<section class="panel"><div class="kicker">05 · Further reading</div><h2>Sources for the method</h2><ol class="steps"><li><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14" target="_blank" rel="noopener noreferrer">Cochrane Handbook, Chapter 14: Completing Summary of findings tables and grading certainty.</a> Explains multiplying the assumed comparator risk by the RR to calculate absolute intervention risk and the different absolute effects at different baseline risks.</li><li><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06" target="_blank" rel="noopener noreferrer">Cochrane Handbook, Chapter 6: Choosing effect measures and computing estimates of effect.</a> Distinguishes relative and absolute measures for dichotomous outcomes.</li><li><a href="https://www.nice.org.uk/process/pmg20/chapter/incorporating-economic-evaluation" target="_blank" rel="noopener noreferrer">NICE, Developing NICE guidelines: Incorporating economic evaluation.</a> Introduces QALYs as a measure combining time and health utility and the need to consider heterogeneity and economic outcomes.</li></ol><p class="small">Original illustrative example for education. No claim of observed clinical effectiveness or cost-effectiveness. No external code or tracking.</p></section>
+<noscript><p>The default example is shown above. JavaScript is needed to move the sliders.</p></noscript>
+</main>
+<script>
+'use strict';
+function calculate(risk, rr, loss){
+ if(!Number.isFinite(risk)||!Number.isFinite(rr)||!Number.isFinite(loss)||risk<0||risk>1||rr<0||rr>1||loss<0||loss>1) throw new RangeError('Inputs must be within 0–1.');
+ const treated=risk*rr, arr=risk*(1-rr);
+ return {risk,treated,arr,qaly:arr*loss,nnt:arr>1e-12?Math.ceil(1/arr-1e-10):null};
+}
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>Number(x.toFixed(d)).toString();
+const pct=x=>fmt(x*100,2)+'%';
+function set(id,text){$(id).textContent=text}
+function dots(pop,c){
+ const target=$('dots'+pop);
+ const rem=Math.round(c.treated*100), comparator=Math.round(c.risk*100), avoided=comparator-rem;
+ target.replaceChildren();
+ const frag=document.createDocumentFragment();
+ for(let i=0;i<100;i++){
+  const dot=document.createElement('span');
+  dot.className='dot'+(i<rem?' event':i<comparator?' avoided':'');
+  dot.setAttribute('aria-hidden','true');frag.appendChild(dot);
+ }
+ target.appendChild(frag);
+ target.setAttribute('aria-label','Out of 100 illustrative people: '+rem+' events remaining, '+avoided+' avoided, '+(100-comparator)+' comparator event-free. Rounded.');
+}
+function update(){
+ const ra=Number($('riskA').value)/100,rb=Number($('riskB').value)/100,rr=Number($('rr').value),loss=Number($('loss').value);
+ const a=calculate(ra,rr,loss),b=calculate(rb,rr,loss);
+ set('riskAOut',pct(ra));set('riskBOut',pct(rb));set('rrOut',rr.toFixed(2));set('lossOut',loss.toFixed(2));
+ set('rel',fmt((1-rr)*100,1)+'% relative risk reduction');
+ if(rr===1){set('interpretation','There is no treatment benefit for this outcome, despite different baseline risks.')}
+ else if(Math.abs(a.arr-b.arr)<1e-10){set('interpretation','With equal comparator risks, the absolute benefits are equal.')}
+ else {const higher=a.arr>b.arr?'A':'B';const lo=Math.min(a.arr,b.arr);set('interpretation',lo>1e-12?'Population '+higher+' has '+fmt(Math.max(a.arr,b.arr)/lo,2)+' times the absolute benefit.':'Population '+higher+' has a positive absolute benefit while the other has none.')}
+ for(const [pop,c] of [['A',a],['B',b]]){
+  const p=pop.toLowerCase();set(p+'0',pct(c.risk));set(p+'1',pct(c.treated));
+  $('bar'+pop+'0').style.width=pct(c.risk);$('bar'+pop+'1').style.width=pct(c.treated);
+  set('arr'+pop,(c.arr*100).toFixed(1));set('qal'+pop,c.qaly.toFixed(4));
+  set('note'+pop,'Expected: '+fmt(c.arr*100,2)+' fewer events per 100; dots rounded to whole people. Exact values in the table.');
+  dots(pop,c);
+ }
+ const lines=[['Comparator risk',pct(a.risk),pct(b.risk)],['Treated risk',pct(a.risk)+' × '+rr.toFixed(2)+' = '+pct(a.treated),pct(b.risk)+' × '+rr.toFixed(2)+' = '+pct(b.treated)],['Expected fewer people with event per 100',fmt(a.arr*100,2),fmt(b.arr*100,2)],['NNT (rounded up)',a.nnt===null?'Not finite':a.nnt,b.nnt===null?'Not finite':b.nnt],['QALYs gained per person',a.qaly.toFixed(4),b.qaly.toFixed(4)]];
+ const tbody=$('calcTable');tbody.replaceChildren();
+ for(const line of lines){const tr=document.createElement('tr');for(const value of line){const td=document.createElement('td');td.textContent=value;tr.appendChild(td)}tbody.appendChild(tr)}
+}
+for(const id of ['riskA','riskB','rr','loss']){$(id).addEventListener('input',update)}
+function preset(a,b,rr,loss){$('riskA').value=a;$('riskB').value=b;$('rr').value=rr;$('loss').value=loss;update()}
+$('reset').addEventListener('click',()=>preset(10,50,.7,.2));
+$('equal').addEventListener('click',()=>preset(10,10,.7,.2));
+$('none').addEventListener('click',()=>preset(10,50,1,.2));
+$('lossZero').addEventListener('click',()=>preset(10,50,.7,0));
+document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{
+ const correct=b.dataset.answer==='b';const f=$('feedback');f.hidden=false;f.className='correct'+(correct?'':' wrong');
+ f.textContent=correct?'Correct: 15 ÷ 3 = 5. Both populations have RR 0.70, but Population B has five times the comparator risk.':'Not quite. Population A prevents 3 events per 100 and B prevents 15 per 100. The ratio of absolute reductions is five.';
+}));
+update();
+</script>
+</body></html>
