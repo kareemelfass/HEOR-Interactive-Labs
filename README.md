@@ -6,6 +6,7 @@ The focus is **learning by seeing and doing**: change model assumptions, follow 
 
 ## New interactive tutorials: practical modelling pitfalls
 
+- **[Survival curves to transition probabilities](https://kareemelfass.github.io/HEOR-Interactive-Labs/survival-transition-probability-lab/)**: Turn S(t) into a TP for every Markov cycle, see the error of one fixed TP from the median, and convert rates to probabilities.
 - **[Odds ratio versus risk ratio](https://kareemelfass.github.io/HEOR-Interactive-Labs/odds-ratio-risk-ratio-lab/)**: Explore baseline risk and convert a compatible odds ratio to absolute risk.
 - **[Relative versus absolute benefit](https://kareemelfass.github.io/HEOR-Interactive-Labs/relative-absolute-benefit-lab/)**: Compare the same relative effect across different baseline risks and event-related QALY losses.
 - **[Median versus mean survival](https://kareemelfass.github.io/HEOR-Interactive-Labs/median-mean-survival-lab/)**: Change the survival tail and horizon while keeping both medians fixed.

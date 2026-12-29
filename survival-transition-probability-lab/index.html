@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From survival curves to Markov transition probabilities | HEOR Interactive Labs</title>
+<meta name="description" content="An interactive, plain-language tutorial on how to turn a survival curve into per-cycle transition probabilities for a Markov model.">
+<style>
+:root{--navy:#132d46;--teal:#137b80;--gold:#c99d42;--paper:#f7f5f0;--line:#d9e1e3;--ink:#213b4e;--light:#e6f2f1;--grey:#9aa7b0;}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:#0a676b}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header{background:var(--navy);color:white;padding:42px 24px 40px;border-bottom:6px solid var(--gold)}.wrap{max-width:1080px;margin:0 auto}header .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:2.4px;font-weight:700;color:#e9cb8c}.headline{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;margin:16px 0;letter-spacing:-.04em;max-width:860px}header p{font-size:1.15rem;max-width:760px;color:#e5edee;margin:0}.hero{display:flex;gap:12px;align-items:stretch;margin:20px 0 0;flex-wrap:wrap}.hero div{border:1px solid #526a7d;padding:13px 16px;border-radius:10px}.hero strong{font-size:1.5rem;display:block;line-height:1.2;color:#f0d69b}.hero small{color:#fff}
+nav.toc{background:white;border:1px solid var(--line);border-radius:15px;padding:14px 20px;margin:0 0 20px}nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:30px}nav.toc li{margin:2px 0}
+main{padding:24px 18px 40px}.card{background:white;border-radius:15px;border:1px solid var(--line);padding:24px;margin:0 0 20px;box-shadow:0 5px 18px #132d4609}h2{font-size:1.5rem;color:var(--navy);line-height:1.2;margin:0 0 12px}h3{font-size:1.15rem;color:var(--navy);margin:18px 0 8px}p{margin:8px 0 12px}.eyebrow{color:#0e7075;font-size:.78rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.control{background:#f1f7f7;padding:13px;border-radius:10px;margin-bottom:12px;display:block}.control label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:650}.control output{font-weight:800;color:#0a686a;white-space:nowrap}input[type=range]{width:100%;accent-color:var(--teal);margin:12px 0 5px;cursor:pointer}input[type=range]:disabled{opacity:.35;cursor:not-allowed}select{font:inherit;padding:6px 8px;border-radius:7px;border:1px solid #8699a8;background:#fff;color:var(--navy);font-weight:650;margin-top:8px;width:100%}.control small{display:block;color:#516573}.check{display:flex!important;justify-content:flex-start!important;gap:8px;align-items:center!important;margin-top:8px;font-weight:600}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button{font:inherit;font-size:.9rem;background:#fff;color:var(--navy);border:1px solid #8699a8;border-radius:8px;padding:8px 12px;font-weight:650;cursor:pointer}button:hover{background:#e5f2f2}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button.primary:hover{background:#1d4166}
+svg{display:block;width:100%;height:auto}.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.85rem;color:#465d69;margin:4px 0 12px}.key{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}.key.dash{background:repeating-linear-gradient(90deg,var(--teal) 0 6px,transparent 6px 9px)}.key.dot{background:repeating-linear-gradient(90deg,var(--grey) 0 3px,transparent 3px 6px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{background:#f4f7f7;border:1px solid #e0e8e9;border-radius:12px;padding:14px}.metric small{font-size:.76rem;font-weight:700;color:#4b606b;display:block}.metric strong{display:block;font-size:1.35rem;color:var(--navy);line-height:1.25}.metric em{font-weight:700;font-size:.85rem;color:var(--teal);font-style:normal}.metric.delta{background:#fff8e9;border-color:#e6d1a4}
+.callout{background:var(--light);border-left:5px solid var(--teal);padding:12px 15px;margin-top:12px;border-radius:0 8px 8px 0}.callout strong{color:#0d5456}.callout.warn{background:#fff8e9;border-left-color:var(--gold)}.callout.warn strong{color:#7a5a17}.subtle{font-size:.92rem;color:#4b606b}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;min-width:560px;width:100%;text-align:left;margin-top:12px;font-size:.93rem}td,th{border-bottom:1px solid #e1e7e8;padding:7px 8px}th{background:#dff0ef;color:var(--navy)}td:nth-child(n+2),th:nth-child(n+2){text-align:right}tr.floor td{background:#fbf3e1}
+details{border:1px solid var(--line);padding:13px 15px;border-radius:8px;margin:13px 0}summary{cursor:pointer;font-weight:750;color:var(--navy)}.math{font:1.04rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f5f7;padding:10px 12px;border-radius:8px;overflow-wrap:anywhere;margin:10px 0}pre{background:#10263a;color:#e7f0f2;padding:14px 16px;border-radius:10px;overflow-x:auto;font:.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}pre .c{color:#9fc7c4}
+.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.source{background:#f4f7f7;border:1px solid #e0e8e9;border-radius:12px;padding:14px}.source b{display:block;color:var(--navy);margin-bottom:4px}.source span{font-size:.92rem;color:#4b606b}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:330px;margin:8px auto}.dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--teal)}.dots i.gone{background:#d7dee2}.dots i.now{background:var(--gold)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps>li{counter-increment:s;position:relative;padding:4px 0 4px 54px;margin:0 0 6px}.steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#f0d69b;font-weight:800;display:flex;align-items:center;justify-content:center}.steps>li h3{margin:10px 0 4px}
+.quiz{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.quiz:first-of-type{border-top:0}.quiz p{font-weight:700;color:var(--navy)}.quiz label{display:block;border:1px solid var(--line);border-radius:7px;padding:9px 11px;margin:7px 0;cursor:pointer}.quiz label:hover{background:#f4f9f9}.feedback{padding:10px 13px;border-radius:7px;background:#f1f5f7;margin-top:8px}.feedback.ok{background:#e3f3ea}.feedback.no{background:#fbeee6}
+.footer{text-align:center;font-size:.8rem;color:#516573;margin:16px}
+@media(max-width:760px){.grid,.sources{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:28px 20px}.card{padding:17px}main{padding:16px 12px}.hero strong{font-size:1.25rem}.hero div{padding:10px}nav.toc ol{columns:1}}
+@media print{header{background:white;color:var(--navy);border-bottom:2px solid var(--gold)}header p,header .tag,.hero strong,.hero small{color:var(--navy)}.card{box-shadow:none;break-inside:avoid}.buttons{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="tag">HEOR Interactive Labs · Markov modelling · Survival analysis</div>
+<h1 class="headline">From survival curve to transition probability</h1>
+<p>Every Markov model runs on transition probabilities. For survival, they usually come from a Kaplan-Meier curve. Learn how to read the curve the right way, turn it into a probability for every cycle, and see what goes wrong when you use one fixed number.</p>
+<div class="hero" aria-label="Key ideas"><div><strong>10%, not 8%</strong><small>Risk in the cycle when survival falls from 80% to 72%</small></div><div><strong>1 &minus; S(t) / S(t &minus; u)</strong><small>The per-cycle transition probability</small></div><div><strong>5 steps</strong><small>From a published curve to your model</small></div></div>
+</div></header>
+<main class="wrap">
+
+<nav class="toc card" aria-label="Contents"><b>In this lab</b>
+<ol><li><a href="#sources">Where do transition probabilities come from?</a></li><li><a href="#share">Survival is not a transition probability</a></li><li><a href="#formula">The formula, and why it works</a></li><li><a href="#lab">Interactive lab: one curve, many cycles</a></li><li><a href="#rates">Rates and probabilities</a></li><li><a href="#steps">From a published KM curve to your model</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#refs">References and limitations</a></li></ol></nav>
+
+<section class="card" id="sources">
+<div class="eyebrow">01 · Start with a question</div>
+<h2>Your trial reports a median survival of 12 months. Is the risk of death the same every month?</h2>
+<p>Usually not. But a Markov model needs a number for every cycle: the <b>transition probability (TP)</b>, which is the chance of moving from one health state to another during one cycle. So where do these numbers come from?</p>
+<div class="sources">
+<div class="source"><b>Trial data</b><span>Patient-level data if you have it. If not, the published <b>Kaplan-Meier (KM) curves</b>.</span></div>
+<div class="source"><b>Registries and cohorts</b><span>Real-world data, often with longer follow-up than the trial.</span></div>
+<div class="source"><b>Life tables</b><span>Death from other causes, by age and sex, for the general population.</span></div>
+<div class="source"><b>Published literature</b><span>Rates, relative risks and odds ratios that you convert to a probability for your cycle length.</span></div>
+</div>
+<p>For survival, the KM curve is the main source. The rest of this lab is about one question: <b>how do you turn a survival curve into a TP for each cycle?</b></p>
+</section>
+
+<section class="card" id="share">
+<div class="eyebrow">02 · The key idea</div>
+<h2>A survival curve shows who is still alive. It is not a list of transition probabilities.</h2>
+<p>A survival curve S(t) gives the <b>share of the starting group still alive</b> at time t. The TP for a cycle is different. It is the share who leave <b>out of those still here at the start of that cycle</b>. People who died earlier are no longer at risk, so they must not stay in the denominator.</p>
+<div class="grid"><div>
+<div class="control"><label for="s0">Alive at the start of the cycle, S(t &minus; u) <output id="s0Out">80%</output></label><input id="s0" type="range" min="10" max="100" step="1" value="80"></div>
+<div class="control"><label for="s1">Alive at the end of the cycle, S(t) <output id="s1Out">72%</output></label><input id="s1" type="range" min="0" max="100" step="1" value="72"><small>This cannot be higher than survival at the start.</small></div>
+<div class="stats" style="grid-template-columns:1fr 1fr">
+<div class="metric"><small>Share of the starting group who died</small><strong id="naive">8.0%</strong><em>S(t &minus; u) &minus; S(t). Not a TP.</em></div>
+<div class="metric delta"><small>Transition probability for the cycle</small><strong id="tpShare">10.0%</strong><em>1 &minus; S(t) / S(t &minus; u)</em></div>
+</div>
+</div><div>
+<div class="dots" id="dots" role="img" aria-label="100 people: grey died before this cycle, gold died in this cycle, teal still alive"></div>
+<div class="legend"><span><i class="key" style="background:#d7dee2;height:10px;width:10px;border-radius:50%"></i>Died before this cycle</span><span><i class="key" style="background:var(--gold);height:10px;width:10px;border-radius:50%"></i>Died in this cycle</span><span><i class="key" style="background:var(--teal);height:10px;width:10px;border-radius:50%"></i>Still alive</span></div>
+<p class="subtle" id="dotText"></p>
+</div></div>
+<div class="callout"><strong>Worked example.</strong> 80% are alive at month 6 and 72% at month 7. The drop is 8 points, but only 80 people out of 100 were at risk in month 7. So the TP for month 7 is 8 / 80 = 1 &minus; 72/80 = <b>10%</b>. The 8% is the share of the original group. The model needs the share of those still alive.</div>
+</section>
+
+<section class="card" id="formula">
+<div class="eyebrow">03 · The formula</div>
+<h2>One formula for every cycle</h2>
+<div class="math">tp(t) = 1 &minus; S(t) / S(t &minus; u)</div>
+<p>Here t is the time at the end of the cycle and u is the cycle length. This is a <b>conditional probability</b>: the chance of dying in the cycle, given that you were alive when it started.</p>
+<details><summary>Why it works: the link to the hazard</summary>
+<p>The <b>hazard</b> h(t) is the instant risk of the event at time t, for people still at risk. If you add up the hazard over time you get the <b>cumulative hazard</b> H(t), and survival is S(t) = exp(&minus;H(t)). So:</p>
+<div class="math">tp(t) = 1 &minus; exp(&minus;[H(t) &minus; H(t &minus; u)])</div>
+<p>This is the same formula as above. It shows the one thing that matters: the TP depends on how much hazard builds up <b>inside that cycle</b>.</p>
+<p>For an <b>exponential</b> curve the hazard is a constant &lambda;, so H(t) &minus; H(t &minus; u) = &lambda;u for every cycle, and the TP is the same in every cycle: 1 &minus; exp(&minus;&lambda;u). For almost any other curve, the hazard changes over time, so <b>the TP changes each cycle</b> and the model must keep track of time since the start (for example with a cycle counter or tunnel states).</p>
+</details>
+<details><summary>The common parametric curves used in this lab</summary>
+<p>Each curve below is set up so that its median is the value you choose. The shape value k controls how the risk changes over time.</p>
+<div class="table-wrap"><table><thead><tr><th>Curve</th><th>Survival S(t)</th><th>How the risk changes</th></tr></thead><tbody>
+<tr><td>Exponential</td><td>exp(&minus;&lambda;t), &lambda; = ln 2 / median</td><td>Constant</td></tr>
+<tr><td>Weibull</td><td>exp(&minus;(t / b)<sup>k</sup>), b = median / (ln 2)<sup>1/k</sup></td><td>Rises if k &gt; 1, falls if k &lt; 1, constant if k = 1</td></tr>
+<tr><td>Log-logistic</td><td>1 / (1 + (t / median)<sup>k</sup>)</td><td>Falls if k &le; 1; rises then falls if k &gt; 1</td></tr>
+</tbody></table></div>
+<p class="subtle">In real work you would also fit Gompertz, log-normal, generalised gamma and often flexible spline models, then compare them as NICE DSU TSD 14 sets out.</p>
+</details>
+</section>
+
+<section class="card" id="lab">
+<div class="eyebrow">04 · Interactive lab</div>
+<h2>One survival curve, many cycles</h2>
+<p>Pick a curve and a median. The lab cuts the curve into cycles, works out the TP for each cycle, and compares it with the shortcut many models use: <b>one fixed TP from the median</b>, 1 &minus; exp(&minus;(ln 2 / median) &times; u). That shortcut assumes the curve is exponential.</p>
+<div class="grid"><div>
+<div class="control"><label for="dist">Survival curve</label><select id="dist"><option value="exp">Exponential (constant risk)</option><option value="weibull" selected>Weibull</option><option value="llogis">Log-logistic</option></select></div>
+<div class="control"><label for="median">Median survival <output id="medianOut">12 months</output></label><input id="median" type="range" min="3" max="60" step="1" value="12"></div>
+<div class="control"><label for="shape">Shape, k <output id="shapeOut">1.60</output></label><input id="shape" type="range" min="0.5" max="3" step="0.05" value="1.6"><small id="shapeNote">Not used by the exponential curve.</small></div>
+<div class="grid" style="gap:10px">
+<div class="control"><label for="cycle">Cycle length</label><select id="cycle"><option value="1" selected>1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></div>
+<div class="control"><label for="horizon">Time horizon <output id="horizonOut">10 years</output></label><input id="horizon" type="range" min="12" max="240" step="12" value="120"></div>
+</div>
+<div class="control"><label for="bg">General population death risk per year <output id="bgOut">2.0%</output></label><input id="bg" type="range" min="0.5" max="10" step="0.5" value="2"><label class="check"><input type="checkbox" id="floor"> Do not let the curve's TP fall below this (life-table check)</label><small>Real life tables rise with age. One fixed value keeps the example simple.</small></div>
+<div class="buttons"><button class="primary" id="pExp" type="button">Constant risk</button><button id="pUp" type="button">Rising risk</button><button id="pDown" type="button">Falling risk</button><button id="pHump" type="button">Rises then falls</button><button id="pOld" type="button">Long tail, older cohort</button></div>
+</div><div>
+<svg id="survChart" viewBox="0 0 680 360" role="img" aria-label="Survival curve chart"></svg>
+<div class="legend"><span><i class="key" style="background:var(--navy)"></i>Chosen curve</span><span><i class="key dash"></i>Exponential with the same median</span><span id="legFloor" hidden><i class="key" style="background:var(--gold)"></i>Curve with life-table floor</span></div>
+<svg id="tpChart" viewBox="0 0 680 330" role="img" aria-label="Transition probability per cycle chart"></svg>
+<div class="legend"><span><i class="key" style="background:var(--navy)"></i>TP from the curve, each cycle</span><span><i class="key dash"></i>One fixed TP from the median</span><span><i class="key dot"></i>General population</span></div>
+</div></div>
+<div class="stats" aria-live="polite">
+<div class="metric"><small>TP from the curve, first cycle</small><strong id="mFirst">-</strong><em id="mFirstSub"></em></div>
+<div class="metric"><small id="mLaterLab">TP from the curve, at year 5</small><strong id="mLater">-</strong><em id="mLaterSub"></em></div>
+<div class="metric"><small>One fixed TP from the median</small><strong id="mConst">-</strong><em>Same value in every cycle</em></div>
+<div class="metric"><small>Life-years with the curve TPs</small><strong id="mLyC">-</strong><em id="mLyCSub"></em></div>
+<div class="metric"><small>Life-years with the fixed TP</small><strong id="mLyK">-</strong><em>Exponential, same median</em></div>
+<div class="metric delta"><small>Error from the fixed TP</small><strong id="mErr">-</strong><em id="mErrSub"></em></div>
+</div>
+<div class="callout" id="interpret" aria-live="polite"></div>
+<details><summary>Cycle-by-cycle table</summary>
+<p class="subtle">Life-years use the trapezium (half-cycle) method on the cohort trace, with no discounting. Rows shaded gold are cycles where the life-table floor is used.</p>
+<div class="buttons"><button id="toggleRows" type="button">Show all cycles</button><button id="csv" type="button">Download table (CSV)</button></div>
+<div class="table-wrap"><table><thead><tr><th>Cycle</th><th>Month at end</th><th>S(t &minus; u)</th><th>S(t)</th><th>TP from curve</th><th>TP used</th><th>Fixed TP</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+<details><summary>Try this</summary>
+<ol>
+<li>Press <b>Constant risk</b>. The two TP lines sit on top of each other: the median shortcut is exact only for an exponential curve.</li>
+<li>Press <b>Rising risk</b>. The fixed TP is too high early and too low later. Here the late error wins, so the fixed TP overstates life-years.</li>
+<li>Press <b>Falling risk</b>. Now the fixed TP badly understates long-term survival, because the curve has a long tail.</li>
+<li>Change the cycle length from 1 month to 12 months. The TPs get bigger, because more hazard builds up in a longer cycle. The formula still holds.</li>
+<li>Press <b>Long tail, older cohort</b> and tick the life-table box. Late in the horizon the curve's TP drops below general population risk, which is not credible, so the floor takes over.</li>
+</ol>
+</details>
+</section>
+
+<section class="card" id="rates">
+<div class="eyebrow">05 · Rates and probabilities</div>
+<h2>Never just divide an annual probability by 12</h2>
+<p>Papers often report a <b>rate</b> (events per person-time) or a probability over a different time span than your cycle. A rate r over time u becomes a probability with <b>p = 1 &minus; exp(&minus;r &times; u)</b>. To change the time span of a probability, go through the rate first.</p>
+<div class="grid"><div>
+<div class="control"><label for="pAnn">Probability of death over 1 year <output id="pAnnOut">30%</output></label><input id="pAnn" type="range" min="1" max="80" step="1" value="30"></div>
+<div class="control"><label for="rCycle">Your cycle length</label><select id="rCycle"><option value="1" selected>1 month</option><option value="3">3 months</option><option value="6">6 months</option></select></div>
+<div class="math" id="rateMath"></div>
+</div><div>
+<div class="stats" style="grid-template-columns:1fr 1fr;margin-top:0">
+<div class="metric"><small>Rate per year</small><strong id="rRate">-</strong><em>r = &minus;ln(1 &minus; P)</em></div>
+<div class="metric"><small>Correct cycle probability</small><strong id="rRight">-</strong><em>1 &minus; exp(&minus;r &times; u)</em></div>
+<div class="metric delta"><small>Naive: annual / cycles per year</small><strong id="rWrong">-</strong><em id="rWrongSub"></em></div>
+<div class="metric delta"><small>Yearly risk if you run the naive value</small><strong id="rBack">-</strong><em id="rBackSub"></em></div>
+</div></div></div>
+<div class="callout warn"><strong>Two more traps.</strong> First, a relative risk or odds ratio applies to a probability over a set time, not to any cycle you like, so convert carefully (Fleurence and Hollenbeak 2007; Gidwani and Russell 2020). Second, a hazard ratio applies to the hazard: the treated TP is 1 &minus; (1 &minus; tp)<sup>HR</sup>, not tp &times; HR.</div>
+</section>
+
+<section class="card" id="steps">
+<div class="eyebrow">06 · From a paper to your model</div>
+<h2>Five steps from a published KM curve to cycle TPs</h2>
+<ol class="steps">
+<li><h3>Digitise the KM curve</h3><p>Use a digitising tool to read the x and y coordinates of the steps in the published figure. Take a high-resolution figure and capture every visible step. Also write down the <b>numbers at risk</b> table under the curve, and the total number of events if reported.</p></li>
+<li><h3>Rebuild pseudo patient data</h3><p>The <b>Guyot algorithm</b> (Guyot et al. 2012) uses the coordinates and the numbers at risk to rebuild event and censoring times that reproduce the published curve. Check that the rebuilt KM curve, median and, where reported, hazard ratio match the paper.</p></li>
+<li><h3>Fit parametric models</h3><p>Fit exponential, Weibull, Gompertz, log-logistic, log-normal and generalised gamma models (and flexible models if needed). Choose with fit statistics (AIC, BIC), visual fit, the shape of the hazard, and <b>clinical sense of the long-term tail</b>, as NICE DSU TSD 14 sets out (Latimer 2011, 2013).</p></li>
+<li><h3>Convert S(t) to a TP for every cycle</h3><p>Use tp(t) = 1 &minus; S(t)/S(t &minus; u). Diaby et al. (2014) show this step in full: they rebuilt progression-free survival data from the BOLERO-2 KM curves in metastatic breast cancer, found that a log-logistic model fitted best, and wrote a TP equation for each arm. A log-logistic hazard is never flat, so one TP from the median would not match it.</p></li>
+<li><h3>Check against life tables</h3><p>The death TP should not fall below general population mortality for the cohort's age and sex. Use the larger of the two in each cycle. Then compare model survival with the KM data and any longer-term evidence.</p></li>
+</ol>
+<details><summary>Example R code for steps 3 to 5</summary>
+<p class="subtle">The data frame <code>ipd</code> holds the rebuilt patient data from step 2 (for example made with the <code>IPDfromKM</code> package or your own Guyot code), with a time column in months and a status column (1 = event, 0 = censored).</p>
+<pre><span class="c"># Packages</span>
+library(flexsurv)   <span class="c"># fits parametric survival models</span>
+
+<span class="c"># Step 3: fit candidate models and compare AIC (lower is better)</span>
+dists &lt;- c("exp", "weibull", "gompertz", "llogis", "lnorm", "gengamma")
+fits  &lt;- lapply(dists, \(d) flexsurvreg(Surv(time, status) ~ 1, data = ipd, dist = d))
+names(fits) &lt;- dists
+sort(sapply(fits, AIC))
+
+<span class="c"># Step 4: survival at the end of each 1-month cycle, then the TP per cycle</span>
+cyc   &lt;- 1                                   <span class="c"># cycle length in months</span>
+times &lt;- seq(0, 240, by = cyc)               <span class="c"># 0 to 20 years</span>
+S     &lt;- summary(fits$llogis, t = times, type = "survival", ci = FALSE)[[1]]$est
+tp    &lt;- 1 - S[-1] / S[-length(S)]           <span class="c"># 1 - S(t) / S(t - u)</span>
+
+<span class="c"># Step 5: never below general population risk (tp_gp from life tables,</span>
+<span class="c"># one value per cycle, already converted to the cycle length)</span>
+tp_death &lt;- pmax(tp, tp_gp)</pre>
+</details>
+</section>
+
+<section class="card" id="mistakes">
+<div class="eyebrow">07 · Watch out</div>
+<h2>Common mistakes</h2>
+<div class="grid">
+<div class="callout warn"><strong>Reading TPs straight off the curve.</strong> The drop in S(t) between two times is a share of the starting group. Divide by survival at the start of the cycle.</div>
+<div class="callout warn"><strong>One TP from the median.</strong> ln 2 / median gives one rate and one fixed TP. This assumes a constant hazard. If the real risk rises or falls, survival, QALYs and the ICER all shift.</div>
+<div class="callout warn"><strong>Dividing probabilities.</strong> An annual probability divided by 12 is not a monthly probability. Convert through the rate.</div>
+<div class="callout warn"><strong>Forgetting time in the model.</strong> Time-varying TPs need the model to know how long the cohort has been in the model or in a state. Use a cycle counter or tunnel states.</div>
+<div class="callout warn"><strong>Ignoring the tail.</strong> In oncology much of the gain sits in the extrapolated part of the curve. Latimer (2013) reviewed 45 NICE cancer appraisals, and none systematically justified its chosen survival model.</div>
+<div class="callout warn"><strong>Skipping the life-table check.</strong> A curve with a long flat tail can imply a lower death risk than the general population. That is not credible for most patients.</div>
+</div>
+</section>
+
+<section class="card" id="quiz">
+<div class="eyebrow">08 · Check yourself</div>
+<h2>Five quick questions</h2>
+<div class="quiz" data-q="1"><p>1. S(12) = 50% and S(13) = 46%. What is the TP for month 13?</p>
+<label><input type="radio" name="q1" value="a"> 4%</label>
+<label><input type="radio" name="q1" value="b"> 8%</label>
+<label><input type="radio" name="q1" value="c"> 46%</label>
+<button class="primary" type="button" data-check="q1">Check answer</button><div class="feedback" role="status">Choose an answer above.</div></div>
+<div class="quiz" data-q="2"><p>2. A paper reports a 1-year death probability of 12%. What monthly TP should you use?</p>
+<label><input type="radio" name="q2" value="a"> 1.00% (12% / 12)</label>
+<label><input type="radio" name="q2" value="b"> 1.06%</label>
+<label><input type="radio" name="q2" value="c"> 12%</label>
+<button class="primary" type="button" data-check="q2">Check answer</button><div class="feedback" role="status">Choose an answer above.</div></div>
+<div class="quiz" data-q="3"><p>3. The best-fitting curve is a Weibull with shape k = 1.6. You use one fixed TP from the median instead. What happens?</p>
+<label><input type="radio" name="q3" value="a"> The fixed TP is too high early and too low later.</label>
+<label><input type="radio" name="q3" value="b"> The fixed TP is too low early and too high later.</label>
+<label><input type="radio" name="q3" value="c"> Nothing changes, because the median is the same.</label>
+<button class="primary" type="button" data-check="q3">Check answer</button><div class="feedback" role="status">Choose an answer above.</div></div>
+<div class="quiz" data-q="4"><p>4. When is one fixed TP from the median exactly right?</p>
+<label><input type="radio" name="q4" value="a"> When the cycle length is 1 month.</label>
+<label><input type="radio" name="q4" value="b"> When survival is exponential, so the hazard is constant.</label>
+<label><input type="radio" name="q4" value="c"> When the median is longer than the time horizon.</label>
+<button class="primary" type="button" data-check="q4">Check answer</button><div class="feedback" role="status">Choose an answer above.</div></div>
+<div class="quiz" data-q="5"><p>5. To rebuild pseudo patient data from a published KM curve with the Guyot algorithm, what do you need besides the digitised coordinates?</p>
+<label><input type="radio" name="q5" value="a"> The numbers at risk (and the total events, if reported).</label>
+<label><input type="radio" name="q5" value="b"> The hazard ratio only.</label>
+<label><input type="radio" name="q5" value="c"> Nothing else.</label>
+<button class="primary" type="button" data-check="q5">Check answer</button><div class="feedback" role="status">Choose an answer above.</div></div>
+</section>
+
+<section class="card" id="refs">
+<div class="eyebrow">09 · Sources and limitations</div>
+<h2>References</h2>
+<ol>
+<li>Briggs A, Sculpher M. An introduction to Markov modelling for economic evaluation. Pharmacoeconomics. 1998;13(4):397-409. <a href="https://doi.org/10.2165/00019053-199813040-00003">doi:10.2165/00019053-199813040-00003</a></li>
+<li>Guyot P, Ades AE, Ouwens MJ, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan-Meier survival curves. BMC Med Res Methodol. 2012;12:9. <a href="https://doi.org/10.1186/1471-2288-12-9">doi:10.1186/1471-2288-12-9</a></li>
+<li>Latimer NR. NICE DSU Technical Support Document 14: Survival analysis for economic evaluations alongside clinical trials. 2011 (updated 2013). <a href="https://www.sheffield.ac.uk/nice-dsu/tsds/survival-analysis">NICE DSU</a></li>
+<li>Latimer NR. Survival analysis for economic evaluations alongside clinical trials: extrapolation with patient-level data. Med Decis Making. 2013;33(6):743-754. <a href="https://doi.org/10.1177/0272989X12472398">doi:10.1177/0272989X12472398</a></li>
+<li>Diaby V, Adunlin G, Montero AJ. Survival modeling for the estimation of transition probabilities in model-based economic evaluations in the absence of individual patient data: a tutorial. Pharmacoeconomics. 2014;32(2):101-108. <a href="https://doi.org/10.1007/s40273-013-0123-9">doi:10.1007/s40273-013-0123-9</a></li>
+<li>Fleurence RL, Hollenbeak CS. Rates and probabilities in economic modelling: transformation, translation and appropriate application. Pharmacoeconomics. 2007;25(1):3-6. <a href="https://doi.org/10.2165/00019053-200725010-00002">doi:10.2165/00019053-200725010-00002</a></li>
+<li>Gidwani R, Russell LB. Estimating transition probabilities from published evidence: a tutorial for decision modelers. Pharmacoeconomics. 2020;38(11):1153-1164. <a href="https://doi.org/10.1007/s40273-020-00937-z">doi:10.1007/s40273-020-00937-z</a></li>
+</ol>
+<p class="subtle">All curves in this lab are invented teaching examples, not trial data. They have no uncertainty, use one fixed general population risk, and do not support a real HTA submission. Real models use age- and sex-specific life tables, compare several candidate curves, and justify the long-term tail with external evidence and clinical opinion.</p>
+</section>
+<footer class="footer">HEOR Interactive Labs · From survival curves to transition probabilities · Kareem El-Fass · Standalone offline tutorial</footer>
+</main>
+<script>
+"use strict";
+// ===== CORE START =====
+// Pure maths used by the lab. Times are in months.
+const LN2 = Math.log(2);
+// Survival function with a chosen median (months) and shape k.
+function makeSurvival(dist, median, k) {
+  if (dist === "exp") { const lam = LN2 / median; return t => (t <= 0 ? 1 : Math.exp(-lam * t)); }
+  if (dist === "weibull") { const b = median / Math.pow(LN2, 1 / k); return t => (t <= 0 ? 1 : Math.exp(-Math.pow(t / b, k))); }
+  if (dist === "llogis") { return t => (t <= 0 ? 1 : 1 / (1 + Math.pow(t / median, k))); }
+  throw new Error("Unknown curve " + dist);
+}
+// TP for the cycle that ends at time t: 1 - S(t) / S(t - u).
+function cycleTP(S, t, u) { const s0 = S(t - u); return s0 <= 0 ? 1 : 1 - S(t) / s0; }
+// One fixed TP from the median: assumes an exponential curve.
+function medianTP(median, u) { return 1 - Math.exp(-(LN2 / median) * u); }
+function rateToProb(rate, time) { return 1 - Math.exp(-rate * time); }
+function probToRate(p, time) { return -Math.log(1 - p) / time; }
+// Change the time span of a probability, through the rate.
+function rescaleProb(p, fromLen, toLen) { return 1 - Math.pow(1 - p, toLen / fromLen); }
+// Run the cohort for the chosen curve and for the fixed TP.
+function runModel(o) {
+  const S = makeSurvival(o.dist, o.median, o.shape), u = o.cycle, n = Math.round(o.horizon / u);
+  const pk = medianTP(o.median, u), pbg = rescaleProb(o.bgAnnual, 12, u);
+  let tc = 1, tk = 1, lyC = 0, lyK = 0; const rows = [];
+  for (let i = 1; i <= n; i++) {
+    const t = i * u, tp = cycleTP(S, t, u), used = o.floor ? Math.max(tp, pbg) : tp;
+    const nc = tc * (1 - used), nk = tk * (1 - pk);
+    lyC += u * (tc + nc) / 2 / 12; lyK += u * (tk + nk) / 2 / 12;
+    rows.push({ cycle: i, t, s0: S(t - u), s1: S(t), tp, used, pk, pbg, traceC: nc, traceK: nk, floored: o.floor && pbg > tp });
+    tc = nc; tk = nk;
+  }
+  return { S, rows, pk, pbg, lyC, lyK };
+}
+// ===== CORE END =====
+
+const $ = id => document.getElementById(id);
+const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
+
+/* ---------- Section 02: the 100-people picture ---------- */
+function updateShare() {
+  let s0 = +$("s0").value, s1 = +$("s1").value;
+  if (s1 > s0) { s1 = s0; $("s1").value = s1; }
+  $("s0Out").value = s0 + "%"; $("s1Out").value = s1 + "%";
+  $("naive").textContent = (s0 - s1).toFixed(1) + "%";
+  $("tpShare").textContent = s0 === 0 ? "-" : pct((s0 - s1) / s0);
+  let html = "";
+  for (let i = 0; i < 100; i++) html += i < 100 - s0 ? '<i class="gone"></i>' : i < 100 - s1 ? '<i class="now"></i>' : "<i></i>";
+  $("dots").innerHTML = html;
+  $("dotText").textContent = "Of 100 people, " + (100 - s0) + " died before this cycle and are no longer at risk. " + s0 + " start the cycle and " + (s0 - s1) + " of them die in it, so the TP is " + (s0 - s1) + " / " + s0 + " = " + pct((s0 - s1) / s0) + ".";
+}
+["s0", "s1"].forEach(id => $(id).addEventListener("input", updateShare));
+
+/* ---------- Section 04: the main lab ---------- */
+let showAll = false, last = null;
+function axes(W, H, L, R, T, B, xMax, yMax, xLab, yLab, yFmt) {
+  const pw = W - L - R, ph = H - T - B, x = t => L + pw * t / xMax, y = p => T + ph * (1 - p / yMax);
+  const parts = [];
+  for (let j = 0; j <= 4; j++) { const v = yMax * j / 4, yy = y(v); parts.push('<line x1="' + L + '" y1="' + yy + '" x2="' + (W - R) + '" y2="' + yy + '" stroke="#e2e9eb"/>', '<text x="' + (L - 8) + '" y="' + (yy + 5) + '" text-anchor="end" font-size="15" fill="#4b606b">' + yFmt(v) + "</text>"); }
+  const step = xMax <= 36 ? 6 : xMax <= 120 ? 12 : 24;
+  for (let t = 0; t <= xMax + 1e-9; t += step) { const xx = x(t); parts.push('<line x1="' + xx + '" y1="' + T + '" x2="' + xx + '" y2="' + (T + ph) + '" stroke="#f0f3f4"/>', '<text x="' + xx + '" y="' + (T + ph + 20) + '" font-size="15" text-anchor="middle" fill="#4b606b">' + t + "</text>"); }
+  parts.push('<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (W - R) + '" y2="' + (T + ph) + '" stroke="#8394a0"/>', '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ph) + '" stroke="#8394a0"/>');
+  parts.push('<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="16" font-weight="600" fill="#132d46">' + xLab + "</text>", '<text x="16" y="' + (T + ph / 2) + '" text-anchor="middle" font-size="16" font-weight="600" fill="#132d46" transform="rotate(-90 16 ' + (T + ph / 2) + ')">' + yLab + "</text>");
+  return { x, y, parts };
+}
+const poly = (pts, color, w, extra = "") => '<polyline points="' + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round" ' + extra + "/>";
+
+function drawSurvival(o, res) {
+  const W = 680, H = 360, hz = o.horizon, a = axes(W, H, 62, 20, 16, 48, hz, 1, "Months", "Survival", v => Math.round(v * 100) + "%");
+  const n = Math.max(200, hz * 2), cur = [], exp = [], E = makeSurvival("exp", o.median, 1);
+  for (let i = 0; i <= n; i++) { const t = hz * i / n; cur.push([a.x(t), a.y(res.S(t))]); exp.push([a.x(t), a.y(E(t))]); }
+  const p = a.parts;
+  p.push(poly(exp, "#137b80", 3, 'stroke-dasharray="9 6"'), poly(cur, "#132d46", 4));
+  if (o.floor) { const f = [[a.x(0), a.y(1)]].concat(res.rows.map(r => [a.x(r.t), a.y(r.traceC)])); p.push(poly(f, "#c99d42", 3)); }
+  if (res.rows.length <= 60) res.rows.forEach(r => p.push('<circle cx="' + a.x(r.t).toFixed(1) + '" cy="' + a.y(r.s1).toFixed(1) + '" r="3" fill="#132d46"/>'));
+  if (o.median <= hz) p.push('<line x1="' + a.x(0) + '" y1="' + a.y(.5) + '" x2="' + a.x(o.median) + '" y2="' + a.y(.5) + '" stroke="#c99d42" stroke-width="2" stroke-dasharray="5 4"/>', '<line x1="' + a.x(o.median) + '" y1="' + a.y(.5) + '" x2="' + a.x(o.median) + '" y2="' + a.y(0) + '" stroke="#c99d42" stroke-width="2" stroke-dasharray="5 4"/>', '<circle cx="' + a.x(o.median) + '" cy="' + a.y(.5) + '" r="6" fill="#c99d42" stroke="#fff" stroke-width="2"/>', '<text x="' + (a.x(o.median) + 9) + '" y="' + (a.y(.5) - 9) + '" font-size="15" font-weight="700" fill="#86621e">Same median: ' + o.median + " mo</text>");
+  $("survChart").innerHTML = "<title>Survival over time</title>" + p.join("");
+}
+function drawTP(o, res) {
+  const rows = res.rows, maxV = Math.max(res.pk, res.pbg, ...rows.map(r => r.tp));
+  const yMax = Math.min(1, Math.max(0.01, maxV * 1.15)), W = 680, H = 330, hz = o.horizon;
+  const a = axes(W, H, 62, 20, 16, 48, hz, yMax, "Months", "TP per cycle", v => (100 * v).toFixed(yMax < 0.05 ? 1 : 0) + "%");
+  const step = key => { const pts = []; rows.forEach(r => { const y = a.y(Math.min(r[key], yMax)); pts.push([a.x(r.t - o.cycle), y], [a.x(r.t), y]); }); return pts; };
+  a.parts.push(poly([[a.x(0), a.y(res.pbg)], [a.x(hz), a.y(res.pbg)]], "#9aa7b0", 2.5, 'stroke-dasharray="3 4"'), poly([[a.x(0), a.y(res.pk)], [a.x(hz), a.y(res.pk)]], "#137b80", 3, 'stroke-dasharray="9 6"'), poly(step("tp"), "#132d46", 3.5));
+  if (o.floor) a.parts.push(poly(step("used"), "#c99d42", 2.5));
+  $("tpChart").innerHTML = "<title>Transition probability per cycle</title>" + a.parts.join("");
+}
+function shapeText(o) {
+  if (o.dist === "exp") return "The exponential curve has a constant risk, so it has no shape value.";
+  const k = o.shape;
+  if (o.dist === "weibull") return Math.abs(k - 1) < 1e-9 ? "k = 1: the Weibull is the exponential, with a constant risk." : k > 1 ? "k > 1: the risk rises over time." : "k < 1: the risk falls over time.";
+  if (k <= 1) return "k \u2264 1: the risk falls over time.";
+  const peak = o.median * Math.pow(k - 1, 1 / k);
+  return "k > 1: the risk rises, peaks near month " + peak.toFixed(0) + ", then falls.";
+}
+function readLab() { return { dist: $("dist").value, median: +$("median").value, shape: +$("shape").value, cycle: +$("cycle").value, horizon: +$("horizon").value, bgAnnual: +$("bg").value / 100, floor: $("floor").checked }; }
+function updateLab() {
+  const o = readLab(); if (o.dist === "exp") o.shape = 1;
+  $("medianOut").value = o.median + " months"; $("shapeOut").value = (+$("shape").value).toFixed(2);
+  $("horizonOut").value = (o.horizon / 12) + (o.horizon === 12 ? " year" : " years"); $("bgOut").value = (+$("bg").value).toFixed(1) + "%";
+  $("shape").disabled = o.dist === "exp"; $("shapeNote").textContent = shapeText(o); $("legFloor").hidden = !o.floor;
+  const res = runModel(o); last = { o, res };
+  const rows = res.rows, first = rows[0], unit = o.cycle === 1 ? "month" : o.cycle + "-month cycle";
+  const later = rows.find(r => r.t === 60) || rows[rows.length - 1];
+  $("mFirst").textContent = pct(first.tp, 2); $("mFirstSub").textContent = "Per " + unit + ", months " + (first.t - o.cycle) + " to " + first.t;
+  $("mLaterLab").textContent = "TP from the curve, at " + (later.t === 60 ? "year 5" : "month " + later.t);
+  $("mLater").textContent = pct(later.tp, 2); $("mLaterSub").textContent = "Months " + (later.t - o.cycle) + " to " + later.t;
+  $("mConst").textContent = pct(res.pk, 2);
+  $("mLyC").textContent = res.lyC.toFixed(3) + " LY"; $("mLyCSub").textContent = o.floor ? "With the life-table floor" : "Over " + (o.horizon / 12) + " years";
+  $("mLyK").textContent = res.lyK.toFixed(3) + " LY";
+  const d = res.lyK - res.lyC, rel = res.lyC > 0 ? d / res.lyC : 0;
+  $("mErr").textContent = (d >= 0 ? "+" : "") + d.toFixed(3) + " LY"; $("mErrSub").textContent = (rel >= 0 ? "+" : "") + (100 * rel).toFixed(1) + "% vs the curve";
+  let msg;
+  if (o.dist === "exp" || (o.dist === "weibull" && Math.abs(o.shape - 1) < 1e-9)) msg = "This curve has a constant risk, so its TP is the same in every cycle and the fixed TP from the median is exact. ";
+  else msg = "The curve's TP is " + pct(first.tp, 2) + " in the first cycle and " + pct(later.tp, 2) + " at month " + later.t + ", but the fixed TP stays at " + pct(res.pk, 2) + " every cycle. ";
+  msg += Math.abs(rel) < 0.005 ? "Life-years are almost the same with both approaches here." : "Using the fixed TP " + (d > 0 ? "overstates" : "understates") + " life-years by " + Math.abs(d).toFixed(2) + " (" + Math.abs(100 * rel).toFixed(1) + "%) over the horizon, and the QALYs and ICER would move with it.";
+  const nf = rows.filter(r => r.floored).length;
+  if (o.floor) msg += nf ? " The life-table floor is used in " + nf + " of " + rows.length + " cycles." : " The curve's TP stays above general population risk in every cycle, so the floor changes nothing.";
+  else { const first2 = rows.find(r => r.tp < r.pbg); if (first2) msg += " Note: from month " + first2.t + " the curve's TP is below general population risk. Tick the life-table box to fix this."; }
+  $("interpret").textContent = msg;
+  drawSurvival(o, res); drawTP(o, res); renderRows();
+}
+function renderRows() {
+  const rows = last.res.rows, show = showAll ? rows : rows.slice(0, 12);
+  $("rows").innerHTML = show.map(r => '<tr' + (r.floored ? ' class="floor"' : "") + "><td>" + r.cycle + "</td><td>" + r.t + "</td><td>" + pct(r.s0, 2) + "</td><td>" + pct(r.s1, 2) + "</td><td>" + pct(r.tp, 3) + "</td><td>" + pct(r.used, 3) + "</td><td>" + pct(r.pk, 3) + "</td></tr>").join("");
+  $("toggleRows").textContent = showAll ? "Show first 12 cycles" : "Show all " + rows.length + " cycles";
+}
+$("toggleRows").addEventListener("click", () => { showAll = !showAll; renderRows(); });
+$("csv").addEventListener("click", () => {
+  const o = last.o, head = "cycle,month_end,S_start,S_end,tp_curve,tp_used,tp_fixed_median,trace_curve,trace_fixed\n";
+  const body = last.res.rows.map(r => [r.cycle, r.t, r.s0, r.s1, r.tp, r.used, r.pk, r.traceC, r.traceK].map(v => typeof v === "number" && !Number.isInteger(v) ? v.toFixed(6) : v).join(",")).join("\n");
+  const blob = new Blob(["# curve=" + o.dist + " median=" + o.median + " shape=" + o.shape + " cycle=" + o.cycle + " floor=" + o.floor + "\n" + head + body], { type: "text/csv" });
+  const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "survival-transition-probabilities.csv"; document.body.appendChild(link); link.click(); link.remove();
+});
+["dist", "median", "shape", "cycle", "horizon", "bg", "floor"].forEach(id => $(id).addEventListener("input", updateLab));
+$("dist").addEventListener("change", updateLab); $("cycle").addEventListener("change", updateLab); $("floor").addEventListener("change", updateLab);
+function preset(dist, median, shape, horizon, bg, floor) { $("dist").value = dist; $("median").value = median; $("shape").value = shape; $("horizon").value = horizon; $("bg").value = bg; $("floor").checked = floor; $("cycle").value = 1; updateLab(); }
+$("pExp").addEventListener("click", () => preset("exp", 12, 1, 120, 2, false));
+$("pUp").addEventListener("click", () => preset("weibull", 12, 1.6, 120, 2, false));
+$("pDown").addEventListener("click", () => preset("weibull", 12, 0.7, 120, 2, false));
+$("pHump").addEventListener("click", () => preset("llogis", 12, 1.8, 120, 2, false));
+$("pOld").addEventListener("click", () => preset("llogis", 12, 0.8, 240, 6, false));
+
+/* ---------- Section 05: rates and probabilities ---------- */
+function updateRates() {
+  const P = +$("pAnn").value / 100, u = +$("rCycle").value, k = 12 / u;
+  const r = probToRate(P, 1), right = rateToProb(r, u / 12), wrong = P / k, back = 1 - Math.pow(1 - wrong, k);
+  $("pAnnOut").value = Math.round(P * 100) + "%";
+  $("rRate").textContent = r.toFixed(4); $("rRight").textContent = pct(right, 2); $("rWrong").textContent = pct(wrong, 2);
+  $("rWrongSub").textContent = ((wrong / right - 1) * 100).toFixed(1) + "% off the correct value";
+  $("rBack").textContent = pct(back, 1); $("rBackSub").textContent = "Should be " + pct(P, 1) + " over " + k + " cycles";
+  $("rateMath").textContent = "r = -ln(1 - " + P.toFixed(2) + ") = " + r.toFixed(4) + " per year;  p = 1 - exp(-" + r.toFixed(4) + " x " + u + "/12) = " + right.toFixed(4) + "  (same as 1 - (1 - " + P.toFixed(2) + ")^(" + u + "/12))";
+}
+$("pAnn").addEventListener("input", updateRates); $("rCycle").addEventListener("change", updateRates);
+
+/* ---------- Section 08: quiz ---------- */
+const answers = {
+  q1: ["b", { a: "Not quite. 4 points is the share of the starting group. Only 50 were at risk, so 4 / 50 = 8%.", b: "Correct. 1 - 46/50 = 8%. Divide by the people alive at the start of the cycle.", c: "No. 46% is survival at month 13, not the chance of dying in month 13." }],
+  q2: ["b", { a: "Not quite. Dividing by 12 ignores that the at-risk group shrinks. The rate is -ln(0.88) = 0.1278 per year, so the monthly TP is 1 - exp(-0.1278/12) = 1.06%.", b: "Correct. 1 - (1 - 0.12)^(1/12) = 1.06%.", c: "No. 12% is the risk over a whole year, not one month." }],
+  q3: ["a", { a: "Correct. With k > 1 the risk rises over time. A constant TP is too high early and too low later.", b: "Not quite. That pattern fits a falling risk (k < 1).", c: "No. Curves with the same median can have very different risks before and after it." }],
+  q4: ["b", { a: "No. The cycle length changes the size of the TP, not whether it is constant.", b: "Correct. Only a constant hazard gives the same TP in every cycle.", c: "No. The shortcut depends on the curve's shape, not on the horizon." }],
+  q5: ["a", { a: "Correct. The numbers at risk (and total events) let the algorithm place the censoring and events between the steps.", b: "No. The hazard ratio is a summary; it cannot rebuild the event times.", c: "Not quite. Without the numbers at risk, censoring cannot be placed well and the rebuilt data are less accurate." }]
+};
+document.querySelectorAll("[data-check]").forEach(btn => btn.addEventListener("click", () => {
+  const q = btn.dataset.check, box = btn.nextElementSibling, chosen = document.querySelector('input[name="' + q + '"]:checked');
+  if (!chosen) { box.textContent = "Please choose an answer."; box.className = "feedback"; return; }
+  const [right, fb] = answers[q]; box.textContent = fb[chosen.value]; box.className = "feedback " + (chosen.value === right ? "ok" : "no");
+}));
+
+updateShare(); updateLab(); updateRates();
+</script>
+</body>
+</html>
