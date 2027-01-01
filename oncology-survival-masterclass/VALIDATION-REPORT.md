@@ -70,3 +70,13 @@ Differences are model-structure sensitivities for a single hypothetical populati
 - State rewards are trapezoidal, undiscounted and exclude event costs, treatment exposure and acquisition costs. The implementation is not a complete cost-effectiveness model.
 - The audit compares intended equations with the trace, not independent patient data. It cannot establish face, cross or external validity of an actual clinical model.
 - The educational checklist is original, not a reproduction or completion of formal AdViSHE. No patient-level histories were manufactured; this is a cohort model.
+
+## Decision guide extension, 1 January 2027
+
+The preceding results describe the original diagnostic release. The extension preserves anchors c0 through c16 and adds c17 through c19, with 20 chapter anchors and 139 unique static IDs.
+
+- Numerical checks passed for the existing 15 model tests and 17 diagnostic tests.
+- The added decision tests cover 26 possible death splits and 3,952 combinations of treatment count, proposed PD allocation and stopping rule, including incompatible inputs and clamping to feasible bounds. They also check both survival pairings and evidence branches.
+- Ten simulated DOM interaction checks passed. These include the six image placements, SVG source links, decision switches, infeasible exposure warning and timeline controls. The pathway image is reused in chapters 6 and 18.
+- Default SVGs were rendered separately and inspected. Local simulated DOM tests do not exercise browser PNG downloads or clinical validity.
+- Examples use constructed cohorts. The separate CheckMate 025 illustration is attributed in chapter 17. The guide is a teaching aid, not an appraisal rule.

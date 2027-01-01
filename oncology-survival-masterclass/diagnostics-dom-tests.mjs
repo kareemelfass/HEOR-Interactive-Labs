@@ -19,9 +19,10 @@ class Elem {
   addEventListener(name,fn){(this.events[name]??=[]).push(fn);}
   fire(name){for(const fn of this.events[name]||[])fn();}
   click(){this.fire("click");if(this.download)download={name:this.download,url:this.href};}
+  add(o){if(!this.children.length)this.value=o.value;this.children.push(o);}
   append(e){this.children.push(e);if(this.id==="chapternav")nav.push(e);}
   setAttribute(){}
-  querySelector(sel){if(sel==="tbody")return this.body??=new Elem();return new Elem();}
+  querySelector(sel){if(sel==="tbody")return this.body??=new Elem();return this[sel]??=new Elem();}
 }
 for(const o of map){const e=new Elem(o);ids.set(o.id,e);if(/^c\d+$/.test(o.id))sections.push(e);}
 const get=id=>ids.get(id)||(/^review-(status|note)-\d+$/.test(id)?(ids.set(id,new Elem({id,value:id.includes("status")?"Not assessed":""})),ids.get(id)):null);
@@ -35,11 +36,40 @@ globalThis.window={scrollTo(){},addEventListener(){}};
 let lastBlob;
 URL.createObjectURL=blob=>{lastBlob=blob;return nativeCreate(blob);};
 try{
+ globalThis.Option=class{constructor(title,value){this.value=value;this.text=title;}};
+ get('evidence').checked=true;
  await import("./lab.js");
+ await import("./decision-ui.js");
  let count=0;
  const test=async(name,fn)=>{await fn();count++;console.log("PASS "+name);};
- await test("All 17 chapter buttons navigate without runtime failure",()=>{
-  assert.equal(nav.length,17);for(let i=0;i<17;i++){nav[i].click();assert.equal(location.hash,"#c"+i);}
+ await test("All lesson images have downloadable SVG data and descriptive text",()=>{
+  for(const name of ["structure","choice","paths","route","on","pair"]){
+   const frame=get(name+"-image");
+   assert.equal(frame.img.src,frame.a.href);
+   assert.match(frame.img.src,/^data:image\/svg/);
+   assert.ok(frame.img.alt.length>45);
+   if(process.env.PREVIEW_SVG)fs.writeFileSync(process.env.PREVIEW_SVG+"/"+name+".svg",decodeURIComponent(frame.img.src.split(",")[1]));
+  }
+ });
+ await test("Decision, pathway, treatment and history controls update",()=>{
+   for(let i=1;i<7;i++){
+    get("goal").value=i;
+    get("evidence").checked=false;get("goal").fire("input");
+    assert.match(get("choice-note").textContent,/Evidence gap/);
+    get("evidence").checked=true;get("evidence").fire("input");
+    assert.doesNotMatch(get("choice-note").textContent,/Evidence gap/);
+   }
+   get("route-d").value=0;get("route-d").fire("input");
+   assert.match(get("route-note").textContent,/100,000/);
+   get("on-stop").checked=true;get("on-stop").fire("input");
+   assert.equal(get("on-pd").value,0);
+   get("on-total").value=70;get("on-total").fire("input");
+   assert.match(get("on-note").textContent,/allows at most/);
+   get("pairing").value="late";get("pairing").fire("input");
+   assert.match(get("pair-note").textContent,/1 of 2/);
+ });
+ await test("All 20 chapter buttons navigate without runtime failure",()=>{
+  assert.equal(nav.length,20);for(let i=0;i<20;i++){nav[i].click();assert.equal(location.hash,"#c"+i);}
  });
  await test("Original cohort and diagnostic initialise",()=>{
   assert.match(get("teststatus").textContent,/PASSED/);

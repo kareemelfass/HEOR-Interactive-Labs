@@ -8,13 +8,18 @@ Interactive, self-contained teaching application for [HEOR Interactive Labs](htt
 
 Develop a defensible understanding of survival endpoint definitions and the explicit transitions in oncology cohort state-transition modelling. The application does not assume that TTP KM represents observed PF state occupancy, and it does not imply that observed early-versus-late progression subgroup PPS differences represent a causal benefit from delaying progression.
 
+**Jump to the interactive [decision guide](https://kareemelfass.github.io/HEOR-Interactive-Labs/oncology-survival-masterclass/#c17), [extended PSM](https://kareemelfass.github.io/HEOR-Interactive-Labs/oncology-survival-masterclass/#c18) or [paired histories](https://kareemelfass.github.io/HEOR-Interactive-Labs/oncology-survival-masterclass/#c19).** Use Save SVG or Save PNG below each new diagram to export the current settings.
+
 ## Files
 
-- \`index.html\`: 17-section MathJax reference with explanations, worked examples, interactive panels and exercises.
+- \`index.html\`: 20-section MathJax reference with explanations, worked examples, interactive panels and exercises.
 - \`style.css\`: responsive navigation, tables and graphics.
 - \`model-core.mjs\`: dependency-free pure calculation functions for competing hazards, conditional PPS and a cohort STM.
 - \`lab.js\`: interactive controls, charts, validation, navigation and export.
 - \`tests.mjs\`: mathematical and cohort-flow regression tests, runnable with \`node tests.mjs\`.
+
+- `decision-core.mjs` and `decision-ui.js` implement the decision guide, illustrations and image downloads.
+- Run `node decision-tests.mjs` and `node diagnostics-dom-tests.mjs` for calculations and simulated controls.
 
 MathJax is loaded from a CDN; the rest of the lab uses no third-party JavaScript framework. For offline equations, host a local copy of MathJax and change the script URL.
 
@@ -37,6 +42,9 @@ MathJax is loaded from a CDN; the rest of the lab uses no third-party JavaScript
 14. Identical synthetic observed PFS/OS, separate PSM tails versus fixed STM continuation, implied monthly hazards, plausibility checks and state reward consequences.
 15. Controlled debugging challenges, including faults that pass aggregate population conservation.
 16. Validation evidence and downloadable reviewer checklist.
+17. Decision guide with nine worked examples and seven selectable questions.
+18. Aggregate event reconstruction, competing risks and treatment overlap bounds.
+19. Paired patient timelines with identical marginal curves and different PPS distributions.
 
 ## Calculation conventions
 

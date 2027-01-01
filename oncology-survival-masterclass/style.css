@@ -89,3 +89,28 @@ small,.small{font-size:.85rem}
 .validation-row small{display:block;font-weight:400;color:var(--muted)}
 .validation-row select,.validation-row input{width:100%;min-width:0;padding:8px;border:1px solid #b9ced8;border-radius:7px;background:white;margin:0}
 @media(max-width:650px){#validation-register .validation-row{grid-template-columns:1fr}.audit-checks td:first-child{min-width:180px}}
+.decision-links{display:grid;gap:6px;border-left:4px solid var(--teal);border-radius:10px;background:#e2f2ef;padding:16px 20px;margin:20px 0;color:var(--navy)}
+.decision-links a{font-weight:650;text-underline-offset:3px}
+.lesson-image{max-width:540px;margin:16px auto 10px;padding:4px;background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.lesson-image img{display:block;width:100%;height:auto}
+.image-actions{display:flex;justify-content:center;gap:10px;background:var(--bg);padding:8px;border-radius:9px}
+.image-actions a,.image-actions button{font:inherit;font-size:.87rem;font-weight:700;padding:8px 15px;color:var(--navy);background:white;border:1px solid #bacfda;border-radius:7px;text-decoration:none}
+.image-actions :is(a,button):hover{background:var(--soft)}
+.evidence:not([hidden]){display:flex;align-items:center;gap:9px;margin:14px 0;font-weight:600;color:var(--navy)}
+.evidence input{accent-color:var(--teal);width:20px;height:20px;flex:none}
+.evidence label{cursor:pointer}
+.case-table :is(th,td){white-space:normal;vertical-align:top;text-align:left;line-height:1.5;padding:12px}
+.case-table td:first-child{font-weight:700;color:var(--navy)}
+.case-table tr:nth-child(even){background:#f4f8fa}
+.case-table{background:white}
+@media(max-width:740px){
+ .case-table,.case-table tbody,.case-table tr,.case-table td{display:block}
+ .case-table thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .case-table td{border:0;padding:7px 13px;font-size:.94rem}
+ .case-table td:first-child{background:var(--navy);color:white;font-size:1rem;padding:12px 13px}
+ .case-table td:last-child{padding-bottom:16px}
+ .case-table td:before{content:attr(data-heading);display:block;font-size:.8rem;color:#106960;font-weight:700}
+ .lesson-image{margin-inline:-5px}
+ .control select{max-width:100%;font-size:.9rem}
+}
+@media print{.image-actions{display:none}.lesson-image{break-inside:avoid}}
