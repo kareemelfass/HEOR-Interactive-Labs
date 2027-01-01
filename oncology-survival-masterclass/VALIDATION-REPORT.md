@@ -43,6 +43,10 @@ node diagnostics-dom-tests.mjs
 
 An actual Chromium executable was unavailable in the local execution environment (the system wrapper points to a missing binary). DOM event handling and exports were exercised with an emulated DOM, not a visual browser. Browser layout and MathJax CDN rendering were not verified locally.
 
+## Deployment cache handling
+
+The first GitHub Pages deployment exposed a stale asset issue when reloading the previously opened URL: the new HTML displayed 17 sections, but the existing browser retained the preceding JavaScript module. Versioned stylesheet and module URLs were added so the HTML, diagnostic interface and numerical engine are loaded as a matching version. All three local regression suites were rerun successfully after this change.
+
 ## Reproducible illustrative outcome comparison
 
 With a 60-month horizon, 12-month common synthetic observation window, exponential PSM tails (shape 1), monthly PF cost GBP 1,000, PD cost GBP 1,500, PF utility 0.8 and PD utility 0.6, independently integrating the monthly grid gives:

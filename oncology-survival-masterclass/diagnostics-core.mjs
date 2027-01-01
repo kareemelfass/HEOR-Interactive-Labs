@@ -1,6 +1,6 @@
 /* Verification and diagnostic experiments. Every count is an expected cohort count.
    These functions do not fit clinical data or confer external validation. */
-import {runCohort} from "./model-core.mjs";
+import {runCohort} from "./model-core.mjs?v=20270101.2";
 
 const sum = values => values.reduce((a, b) => a + b, 0);
 const copy = value => structuredClone(value);

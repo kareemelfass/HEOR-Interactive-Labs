@@ -1,4 +1,4 @@
-import {auditCycle, auditRun, compareProjection, injectFault, stateRewards, syntheticReference} from "./diagnostics-core.mjs";
+import {auditCycle, auditRun, compareProjection, injectFault, stateRewards, syntheticReference} from "./diagnostics-core.mjs?v=20270101.2";
 
 const $ = id => document.getElementById(id);
 const fmt = (x,d=3) => Number(x).toFixed(d);

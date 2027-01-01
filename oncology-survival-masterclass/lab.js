@@ -1,5 +1,5 @@
-import {initDiagnostics, renderTraceAudit} from "./diagnostics-ui.js";
-import {constantTransitions,psm,survivor,competingIncidence,intervalFromCurves,tunnelProbabilities,runCohort} from "./model-core.mjs";
+import {initDiagnostics, renderTraceAudit} from "./diagnostics-ui.js?v=20270101.2";
+import {constantTransitions,psm,survivor,competingIncidence,intervalFromCurves,tunnelProbabilities,runCohort} from "./model-core.mjs?v=20270101.2";
 const $=id=>document.getElementById(id),f=(v,n=4)=>Number(v).toFixed(n),pct=(v,n=2)=>(100*v).toFixed(n)+"%";
 const table=(heads,rows)=>'<div class="table-scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 const stat=(label,v,sub="")=>'<div class="stat"><small>'+label+'</small><strong>'+v+'</strong><small>'+sub+'</small></div>';
