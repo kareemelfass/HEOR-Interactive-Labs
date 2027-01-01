@@ -4,8 +4,8 @@ export function nonnegative(x,label){if(!Number.isFinite(x)||x<0)throw Error(lab
 export function constantTransitions(hProg,hDeath,dt=1){
   nonnegative(hProg,"Progression hazard");nonnegative(hDeath,"PF death hazard");
   if(!(Number.isFinite(dt)&&dt>0))throw Error("Cycle length must be positive.");
-  const total=hProg+hDeath,stay=Math.exp(-total*dt),exit=1-stay;
-  return {stay,prog:total>EPS?exit*hProg/total:0,death:total>EPS?exit*hDeath/total:0,
+  const total=hProg+hDeath,stay=Math.exp(-total*dt),exit=-Math.expm1(-total*dt);
+  return {stay,prog:total>0?exit*hProg/total:0,death:total>0?exit*hDeath/total:0,
     total,hProg,hDeath,dt};
 }
 export function psm(pfs,os){
@@ -74,7 +74,7 @@ export function runCohort({N=100,months=12,hProg=.08,hPfDeath=.04,
     (month<=earlyCut?ev:lv)[0]+=newProg; // new progressions enter after PPS mortality in this cycle
     save(month,newProg,fromPfDeath,pdD);
   }
-  return {history,transition:tp,ep,lp};
+  return {history,transition:tp,ep,lp,earlyCut,N};
 }
 export function kmTable(records,endpoint){
   if(!["PFS","TTP"].includes(endpoint))throw Error("Unknown endpoint");

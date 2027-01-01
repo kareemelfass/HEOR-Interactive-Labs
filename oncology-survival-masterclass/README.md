@@ -10,7 +10,7 @@ Develop a defensible understanding of survival endpoint definitions and the expl
 
 ## Files
 
-- \`index.html\`: 13-chapter MathJax reference with explanations, worked examples, interactive panels and exercises.
+- \`index.html\`: 17-section MathJax reference with explanations, worked examples, interactive panels and exercises.
 - \`style.css\`: responsive navigation, tables and graphics.
 - \`model-core.mjs\`: dependency-free pure calculation functions for competing hazards, conditional PPS and a cohort STM.
 - \`lab.js\`: interactive controls, charts, validation, navigation and export.
@@ -33,6 +33,10 @@ MathJax is loaded from a CDN; the rest of the lab uses no third-party JavaScript
 10. Live cohort simulator with trace, charts and CSV export.
 11. Methodological audit and structure decision workflow.
 12. Exercises, glossary and primary methodological sources.
+13. Independent cycle-flow and tunnel reconciliation, with full verification register export.
+14. Identical synthetic observed PFS/OS, separate PSM tails versus fixed STM continuation, implied monthly hazards, plausibility checks and state reward consequences.
+15. Controlled debugging challenges, including faults that pass aggregate population conservation.
+16. Validation evidence and downloadable reviewer checklist.
 
 ## Calculation conventions
 
@@ -59,7 +63,11 @@ The pure test suite verifies:
 - per-cycle cohort accounting, non-negative health states, and monotone death;
 - PSM occupancy identity.
 
-The app itself also displays a conservation check after each simulation.
+The app itself displays a conservation check after each simulation and a separate diagnostic register calculating each intended flow from the preceding trace and input transition probabilities. The expanded documentation is in [VALIDATION-REPORT.md](VALIDATION-REPORT.md).
+
+The cross-model comparison uses synthetic STM-generated monthly curves through a cutoff, not fitted patient data. The PSM tails are separately anchored to each last observed interval hazard; hazards plotted are interval averages, with a monthly grid check for PFS/OS consistency. Invalid PSM state rewards are withheld. State rewards are undiscounted, area-based and per starting patient. They exclude event-specific, therapy-acquisition and duration-related costs. The difference is not a treatment ICER.
+
+Additional methodological references: [ISPOR-SMDM Model Transparency and Validation (Eddy et al., 2012)](https://pubmed.ncbi.nlm.nih.gov/22999134/); [AdViSHE (Vemer et al., 2016)](https://pubmed.ncbi.nlm.nih.gov/26660529/). [TreeAge article](https://www.treeage.com/healthcare-modeling/understanding-health-economic-models/) provided practical inspiration for tracing and hazard inspection; these examples, calculations and interface are original.
 
 ## Key primary sources
 
@@ -69,4 +77,5 @@ The app itself also displays a conservation check after each simulation.
 
 ## Pedagogical limitations
 
-This app is not a calibrated clinical model, HTA submission, automated curve digitizer or causal inference tool. It has no treatment-specific RCT inputs, cost/utility modules or direct data import. For actual model development, confirm progression/event definitions and use appropriate clinical and statistical review before choosing structures or extrapolations.
+This app is not a calibrated clinical model, HTA submission, automated curve digitizer or causal inference tool. It has no treatment-specific RCT inputs, fitted parametric families, individual patient simulation or direct data import. Chapter 14 adds a limited synthetic state-cost and utility comparison, not a complete cost-effectiveness model. For actual model development, confirm progression/event definitions and use appropriate clinical and statistical review before choosing structures or extrapolations.
+

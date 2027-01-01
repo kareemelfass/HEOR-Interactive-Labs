@@ -77,3 +77,15 @@ small,.small{font-size:.85rem}
 @media(max-width:960px){.shell{grid-template-columns:1fr;padding:15px}aside{position:static;height:auto}#chapternav{display:flex;overflow-x:auto}.navbtn{min-width:175px}.aside-note{display:none}}
 @media(max-width:650px){.cols,.cols.three,.controls{grid-template-columns:1fr}.panel{padding:14px}th,td{padding:8px;font-size:.82rem}.hero{padding:4px}}
 @media print{aside,.chapter-footer,.buttonrow,.controls{display:none!important}.shell{display:block}.section{display:block!important;break-before:page}.panel{box-shadow:none}header{color:#000;background:none}}
+
+
+/* Diagnostic extension: preserve the original design and keep long registers scrollable. */
+.audit-pass{color:#196b4a;font-weight:800}.audit-fail{color:#9d4344;font-weight:800}
+.audit-checks td:first-child{white-space:normal;min-width:220px}
+.audit-checks td{font-variant-numeric:tabular-nums}
+.diagnostic-note{font-size:.85rem;color:var(--muted)}
+#validation-register .validation-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(145px,.7fr) minmax(0,1.2fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.validation-row label{display:block;font-weight:700}
+.validation-row small{display:block;font-weight:400;color:var(--muted)}
+.validation-row select,.validation-row input{width:100%;min-width:0;padding:8px;border:1px solid #b9ced8;border-radius:7px;background:white;margin:0}
+@media(max-width:650px){#validation-register .validation-row{grid-template-columns:1fr}.audit-checks td:first-child{min-width:180px}}

@@ -1,3 +1,4 @@
+import {initDiagnostics, renderTraceAudit} from "./diagnostics-ui.js";
 import {constantTransitions,psm,survivor,competingIncidence,intervalFromCurves,tunnelProbabilities,runCohort} from "./model-core.mjs";
 const $=id=>document.getElementById(id),f=(v,n=4)=>Number(v).toFixed(n),pct=(v,n=2)=>(100*v).toFixed(n)+"%";
 const table=(heads,rows)=>'<div class="table-scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
@@ -148,8 +149,8 @@ function inspect(){
  ["Late tunnel counts at cycle end",r.lateTunnels.map(x=>f(x,2)).join(" / ")]]);
 }
 function run(){
- try{lastRun=runCohort(cfg());$("sim-error").textContent="";renderSim();}
- catch(e){$("sim-error").textContent=e.message;lastRun=null;["sim-summary","sim-stacked","sim-chart","sim-inspection"].forEach(id=>$(id).innerHTML="");$("trace-table").querySelector("tbody").innerHTML="";}
+ try{lastRun=runCohort(cfg());$("sim-error").textContent="";renderSim();renderTraceAudit(lastRun);}
+ catch(e){$("sim-error").textContent=e.message;lastRun=null;["sim-summary","sim-stacked","sim-chart","sim-inspection"].forEach(id=>$(id).innerHTML="");$("trace-table").querySelector("tbody").innerHTML="";$("teststatus").textContent="";renderTraceAudit(null);}
 }
 const defaults={"sim-n":"1000","sim-months":"24","sim-hp":".08","sim-hd":".04","sim-threshold":"6","sim-mode":"history",
 "e1":".30","e2":".20","e3":".15","l1":".10","l2":".05","l3":".05"};
@@ -175,3 +176,7 @@ document.querySelectorAll(".quiz").forEach(quiz=>{
  });
 });
 
+
+
+// Diagnostic extension initialises after the original teaching calculators.
+initDiagnostics();

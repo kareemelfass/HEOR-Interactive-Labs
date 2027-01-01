@@ -140,6 +140,16 @@ A mobile-first reference with **nine sections**, worked calculations, quizzes, i
 
 ---
 
+## Featured: Oncology Survival Modelling Masterclass
+
+**[Open the Oncology Survival Modelling Masterclass](https://kareemelfass.github.io/HEOR-Interactive-Labs/oncology-survival-masterclass/)**
+
+A 17-section advanced tutorial from PFS, TTP and competing hazards to explicit state transitions, PPS tunnel states and progression-history dependence. The new diagnostics extension includes full cycle-flow reconciliation, paired synthetic PSM-versus-STM extrapolation and implied hazards, hypothetical state rewards, interactive fault-finding challenges, and an exportable independent validation register. All inputs are illustrative; no clinical model is claimed to be externally validated.
+
+**[Browse the source and validation report](https://github.com/kareemelfass/HEOR-Interactive-Labs/tree/main/oncology-survival-masterclass)**
+
+---
+
 ## Featured: Partitioned Survival Modelling Lab
 
 **[Open the interactive PSM tutorial](https://kareemelfass.github.io/HEOR-Interactive-Labs/partitioned-survival-lab/)**
@@ -261,3 +271,4 @@ The numerical examples are simulated for teaching and are not estimates from a s
 ---
 
 More HEOR labs will be added here as they are developed.
+
