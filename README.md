@@ -4,6 +4,12 @@ A growing collection of interactive, browser-based learning tools for **health e
 
 The focus is **learning by seeing and doing**: change model assumptions, follow calculations, inspect fitted and extrapolated curves, and see how methodological choices affect health economic models.
 
+## New: Transition Probability Masterclass
+
+**[Open Part 01](https://kareemelfass.github.io/HEOR-Interactive-Labs/transition-probability-masterclass/)** — an incremental, research-led series on evidence sources, methods, and rigorous verification. The opening reviews a historical sample of 28 NICE state-transition models, and the first chapter develops observed-count transition matrices, missingness, joint uncertainty, real published examples, and reproducible numerical checks. Later chapters are explicitly planned, not completed. The existing survival curve lab is preserved.
+
+[Source, evidence log and validation](https://github.com/kareemelfass/HEOR-Interactive-Labs/tree/main/transition-probability-masterclass)
+
 ## New interactive tutorials: practical modelling pitfalls
 
 - **[Survival curves to transition probabilities](https://kareemelfass.github.io/HEOR-Interactive-Labs/survival-transition-probability-lab/)**: Turn S(t) into a TP for every Markov cycle, see the error of one fixed TP from the median, and convert rates to probabilities.

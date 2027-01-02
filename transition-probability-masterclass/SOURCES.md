@@ -1,0 +1,24 @@
+# Evidence log — release 01 · 2 January 2027
+
+## Research question
+How can health economic models estimate discrete-cycle transition probabilities from paired clinical states, rather than survival curves alone? What methods are observed in actual HTA submissions? For the opening and direct-count chapter only.
+
+## Search approach
+Targeted methodological search (web discovery, publisher/repository records, and readable published article text). Search concepts included: “estimation of transition probabilities state-transition models NICE appraisals”, “transition probability count method clinical trial registry”, “Markov transition probabilities from fully and partially observed data”, “observed transition counts colorectal cancer screening”, “Dirichlet distribution multinomial transition probabilities economic evaluation”, “transition probabilities DREAM registry rheumatoid arthritis”, “TEN-HMS transition probabilities NYHA”, “hesim Markov cohort transition counts”. Priority: primary methods papers and original applied analyses; one relevant peer-reviewed appraisal review for method frequency. Not an exhaustive database search or systematic review; no invented hit counts, no direct NICE committee-paper inspection. Applied case selection was purposive for the observed-count chapter.
+
+## Sources and verifiable anchors
+| Source | Evidence inspected | Use / boundaries |
+|---|---|---|
+| Srivastava, Latimer & Tappenden, 2021. DOI 10.1007/s40273-021-01034-5 | [White Rose record](https://eprints.whiterose.ac.uk/id/eprint/179756/) and accepted manuscript, abstract, §§3.1, 3.2.1–2, 3.3; Table 2 | 28 models/26 appraisals, January 2019–May 2020, 78 screened, method counts, overlap and unclear method, 4 exclusively pivotal RCT. Historical pragmatic sample. Appraisal findings attributed to the published review, not independent original document extraction. |
+| Welton & Ades, 2005. DOI 10.1177/0272989X05282637 | [Original abstract](https://pubmed.ncbi.nlm.nih.gov/16282214/) | Fully and partially observed data; Bayesian uncertainty, evidence synthesis and calibration. |
+| Townsley et al., 2022. DOI 10.1177/0272989X221097386 | [Publisher article](https://journals.sagepub.com/doi/10.1177/0272989X221097386), equation (3), Table 5, methods | Annual claim-derived screening states; denominator and rounded estimates from one stratum. Integer outcome counts independently reconstructed, not explicitly observed outcome counts in the table. |
+| Jackson, 2011. DOI 10.18637/jss.v038.i08 | [JSS article](https://www.jstatsoft.org/article/view/v038i08) | Panel-observed transition intensities, irregular times and misclassification. Details deferred to multi-state chapter. |
+| Briggs et al., 2003. DOI 10.1177/0272989X03255922 | [Original abstract](https://pubmed.ncbi.nlm.nih.gov/12926584/) | Joint multinomial uncertainty and unobserved feasible transitions. |
+| hesim official vignette, consulted 2 Jan 2027 | [Model parameters](https://hesim-dev.github.io/hesim/articles/markov-cohort.html) | Four counts from state A (historical HIV example); independent row normalization. Vignette reproduces earlier Chancellor et al. model; original source patient records not accessed. No modern HIV clinical estimates claimed. |
+| Cost-effectiveness of JAK1/JAK2 inhibitor vs bDMARD, 2020. DOI 10.2147/CEOR.S231558 | [PMC text and indexed methodology](https://pmc.ncbi.nlm.nih.gov/articles/PMC7167259/) | DREAM clinical disease activity states and approximately 12-weekly observed transitions. Publisher open failed; public PMC and indexed excerpt supported specific method; no matrix reproduced. |
+| Grustam et al., 2019. DOI 10.1371/journal.pone.0218083 | [PLOS full text](https://doi.org/10.1371/journal.pone.0218083), model structure/input parameters | TEN-HMS NYHA states, four-month cycles, observed transitions, Dirichlet sampling and influence of TP uncertainty; no numeric TPs reconstructed without raw data. |
+| Siebert et al., 2012. DOI 10.1016/j.jval.2012.06.014 | [ISPOR task force](https://www.ispor.org/heor-resources/good-practices/article/state-transition-modeling) and accessible methods index | Representative evidence, specification of states and parameters. |
+| Olariu et al., 2017. DOI 10.2147/CEOR.S135445 | [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC5589111/) | Count estimation, missing and sparse data, beyond single dataset; historical targeted review. |
+| Gidwani & Russell, 2020. DOI 10.1007/s40273-020-00937-z; correction DOI 10.1007/s40273-020-00958-8 | Original abstract, correction | Summary statistic conversion context; actual equations deferred to next step. |
+
+All illustrative examples named as synthetic are generated for teaching. Source facts and small recalculations above are clearly separated from original patient-level datasets. The opening chart is an original visualization of method frequencies, not a reproduced figure.

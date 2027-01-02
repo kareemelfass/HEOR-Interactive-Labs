@@ -1,0 +1,25 @@
+PASS default rows and absorbing death
+PASS known answer cycle 2, exact manual arithmetic
+PASS different initial composition
+PASS no-data row blocks MLE
+PASS no-data fit is prior-only and uniform when symmetric
+PASS zero count vs positive prior
+PASS structural zero has zero posterior mean, variance and covariance
+PASS only allowed outcome is deterministic
+PASS structural zero contradiction is rejected
+PASS invalid input and noninteger rejection
+PASS missing bounds exact
+PASS all missing vs no eligible
+PASS no missing bounds equal observed probability
+PASS Wilson independent known boundary 0/20
+PASS published historical HIV count denominator and row
+PASS published CRC rounding, unique count reconstruction
+PASS ambiguous and infeasible rounded data not unique
+PASS invalid matrix and nonabsorbing death rejected
+PASS deterministic absorbing and identity edge cases
+PASS random integer matrices: row sums, conservation, nonnegative occupancy, death monotonicity and covariance row sums
+Passed 20 named tests, including 1000 randomized matrix cases.
+PASS 21 rows from independent exact-rational matrix powers
+PASS independent scipy marginal beta moments and exact cross-covariances
+PASS exhaustive integer feasibility for published CRC row
+PASS historical HIV normalization, missingness bounds, score-test inversion

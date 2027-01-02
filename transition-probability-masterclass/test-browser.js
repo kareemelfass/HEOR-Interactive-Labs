@@ -1,0 +1,40 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:950},acceptDownloads:true});let errors=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  await page.goto('file://'+path.join(__dirname,'index.html'));await page.waitForSelector('#matrixBody tr');
+  const txt=async s=>(await page.locator(s).innerText());const click=async s=>page.locator(s).click();const fill=async(s,v)=>page.locator(s).fill(String(v));const select=async(s,v)=>page.locator(s).selectOption(String(v));
+  assert.match(await txt('#traceBody tr:nth-child(3)'),/51.50.*35.00.*13.50/s);
+  assert.match(await txt('#methodChart'),/11 \/ 28/);
+  await select('#freqMode','share');assert.match(await txt('#methodChart'),/39.3%/);await select('#freqMode','count');
+  await page.screenshot({path:'desktop-hero.png'});await page.locator('#evidence').screenshot({path:'desktop-evidence.png'});await page.locator('#counts').screenshot({path:'desktop-counts.png'});
+  await click('#zeroRow');assert.match(await txt('#matrixStatus'),/unidentified/);assert.equal(await page.locator('#traceBody tr').count(),0);assert.equal(await page.locator('#csv').isDisabled(),true);
+  await select('#method','posterior');assert.match(await txt('#matrixStatus'),/Prior-only/);assert.ok(await page.locator('#traceBody tr').count()>0);
+  await click('#resetCounts');await fill('#n00','-1');assert.match(await txt('#matrixStatus'),/nonnegative/);assert.equal(await page.locator('#csv').isDisabled(),true);
+  await fill('#n00','');assert.match(await txt('#matrixStatus'),/nonnegative/);await click('#resetCounts');
+  await click('#noDeath');assert.match(await txt('#matrixBody tr:first-child'),/75.00%.*25.00%.*0.00%/s);
+  await select('#method','posterior');assert.match(await txt('#matrixBody tr:first-child'),/0.97%/);await click('#resetCounts');
+  await page.locator('#initialMild').fill('50');assert.match(await txt('#traceBody tr:nth-child(2)'),/40.00.*47.50.*12.50/s);
+  await page.locator('#cycles').fill('20');assert.equal(await page.locator('#traceBody tr').count(),21);await click('#resetCounts');
+  assert.match(await txt('#missBody'),/22.22%.*20.00% – 30.00%/s);await fill('#miss3','0');assert.match(await txt('#missingStatus'),/collapse/);assert.match(await txt('#missBody'),/22.22% – 22.22%/);await click('#resetMissing');
+  for(let i=0;i<3;i++)await fill('#miss'+i,'0');assert.match(await txt('#missingStatus'),/All endpoints missing/);await fill('#miss3','0');assert.match(await txt('#missingStatus'),/No eligible/);await click('#resetMissing');
+  assert.match(await txt('#uncBody'),/91.30%/);await page.locator('#a1').uncheck();assert.match(await txt('#uncBody tr:nth-child(2)'),/0.00%.*0.00%.*0.00%/s);await fill('#u1','1');assert.match(await txt('#uncStatus'),/contradicts/);await click('#resetUnc');
+  await select('#prior','5');assert.match(await txt('#uncBody tr:nth-child(1)'),/71.43%/);await click('#resetUnc');
+  assert.match(await txt('#hivCheck'),/1,734/);assert.match(await txt('#crcCheck'),/17 \+ 25 \+ 558/);
+  await page.locator('input[name=q0][value="0"]').check();assert.match(await txt('#quizList .quiz:first-child .feedback'),/Correct/);await page.locator('input[name=q0][value="1"]').check();assert.match(await txt('#quizList .quiz:first-child .feedback'),/Not quite/);
+  const [download]=await Promise.all([page.waitForEvent('download'),click('#csv')]);const p=await download.path();const csv=fs.readFileSync(p,'utf8');assert.match(csv,/2,51.5,35,13.5,100/);assert.match(csv,/estimator,mle/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.setViewportSize({width:390,height:844});await page.goto('file://'+path.join(__dirname,'index.html'));await page.waitForSelector('#matrixBody tr');
+  await page.screenshot({path:'mobile-hero.png'});await page.locator('#evidence').screenshot({path:'mobile-evidence.png'});await page.locator('#counts').screenshot({path:'mobile-counts.png'});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Mobile layout overflows outside tables');
+  const mobileInput=page.locator('#n00');await mobileInput.fill('80');assert.match(await txt('#total0'),/110/);
+  assert.deepEqual(errors,[]);
+  console.log('PASS desktop and mobile 390px; frequency chart, 0 rows, prior-only, invalid inputs, zero events, state trace, missingness, structural zeros, source case checks, quiz, real CSV download, no page errors, no horizontal viewport overflow.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});
