@@ -11,6 +11,7 @@ test('no-data fit is prior-only and uniform when symmetric',()=>{let f=M.estimat
 test('zero count vs positive prior',()=>{let f=M.estimateRow([20,0,0]);vec(f.mle,[1,0,0]);vec(f.mean,[21/23,1/23,1/23]);close(f.variance[1],22/(23*23*24));close(f.covariance[0][1],-21/(23*23*24))});
 test('structural zero has zero posterior mean, variance and covariance',()=>{let f=M.estimateRow([20,0,0],0,[true,false,true]);vec(f.mean,[21/22,0,1/22]);assert.equal(f.variance[1],0);assert.equal(f.covariance[0][1],0)});
 test('only allowed outcome is deterministic',()=>{let f=M.estimateRow([10,0,0],0,[true,false,false]);vec(f.mean,[1,0,0]);vec(f.variance,[0,0,0])});
+test('missing with only one allowed state has point-identified bounds',()=>{let f=M.estimateRow([0,0,0],10,[true,false,false]);assert.deepEqual(f.bounds,[[1,1],[0,0],[0,0]])});
 test('structural zero contradiction is rejected',()=>assert.throws(()=>M.estimateRow([20,1,0],0,[true,false,true]),/contradicts/));
 test('invalid input and noninteger rejection',()=>{for(const a of [[-1,0,0],[1.25,0,0],[NaN,0,0],[Infinity,0,0],[1000001,0,0]])assert.throws(()=>M.estimateRow(a));assert.throws(()=>M.estimateRow([0,0,0],-1));assert.throws(()=>M.estimateRow([1,2,3],0,[false,false,false]));assert.throws(()=>M.estimateRow([1,2,3],0,[true,true,true],0))});
 test('missing bounds exact',()=>{let f=M.estimateRow([65,20,5],10);assert.equal(f.n,90);assert.equal(f.N,100);vec(f.mle,[65/90,20/90,5/90]);vec(f.bounds[0],[.65,.75]);vec(f.bounds[1],[.2,.3]);vec(f.bounds[2],[.05,.15])});

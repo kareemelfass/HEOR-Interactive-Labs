@@ -16,7 +16,8 @@ function estimateRow(counts,missing=0,allowed=counts.map(()=>true),prior=1){
   const mean=a.map(x=>x/A);
   const variance=a.map(x=>x*(A-x)/(A*A*(A+1)));
   const covariance=a.map((x,i)=>a.map((y,j)=>i===j?variance[i]:(x===0||y===0?0:-x*y/(A*A*(A+1)))));
-  const bounds=N?counts.map((x,i)=>allowed[i]?[x/N,(x+missing)/N]:[0,0]):null;
+  const onlyOne=allowed.filter(Boolean).length===1;
+  const bounds=N?counts.map((x,i)=>allowed[i]?(onlyOne?[1,1]:[x/N,(x+missing)/N]):[0,0]):null;
   return {n,N,missing,mle,alpha:a,mean,variance,covariance,bounds,priorOnly:n===0};
 }
 function makeMatrix(rows,prior=1){

@@ -6,6 +6,7 @@ PASS no-data fit is prior-only and uniform when symmetric
 PASS zero count vs positive prior
 PASS structural zero has zero posterior mean, variance and covariance
 PASS only allowed outcome is deterministic
+PASS missing with only one allowed state has point-identified bounds
 PASS structural zero contradiction is rejected
 PASS invalid input and noninteger rejection
 PASS missing bounds exact
@@ -18,7 +19,7 @@ PASS ambiguous and infeasible rounded data not unique
 PASS invalid matrix and nonabsorbing death rejected
 PASS deterministic absorbing and identity edge cases
 PASS random integer matrices: row sums, conservation, nonnegative occupancy, death monotonicity and covariance row sums
-Passed 20 named tests, including 1000 randomized matrix cases.
+Passed 21 named tests, including 1000 randomized matrix cases.
 PASS 21 rows from independent exact-rational matrix powers
 PASS independent scipy marginal beta moments and exact cross-covariances
 PASS exhaustive integer feasibility for published CRC row
